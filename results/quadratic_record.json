@@ -3135,121 +3135,289 @@
     "date": "2026-12-04"
    }
   },
-  "others": [],
+  "others": [
+   {
+    "A": "22589438314470670322439270034103777011663575946919848272935621",
+    "C_1e8": 5.7491674,
+    "C_1e6": 5.749303,
+    "seed": 152877702,
+    "found_by": "version 3, run seed152877702",
+    "method": "forced progression",
+    "minutes": 3.0,
+    "soft_missed": [],
+    "settings": {
+     "minutes": 3.0,
+     "soft_last": 4,
+     "shortlist": 50000,
+     "to_1e7": 2000,
+     "to_1e8": 200,
+     "mask_to_sweep": null,
+     "keep_top": 300,
+     "seed": 152877702
+    },
+    "D": "-90357753257882681289757080136415108046654303787679393091742483"
+   }
+  ],
   "published": null
  },
  "63": {
   "best": {
-   "A": "696093290686055967463863395574207955239509148709600012230335087",
-   "C_1e8": 5.7138749,
-   "C_1e6": 5.713208,
-   "seed": 0,
-   "found_by": "version 1, main run",
+   "A": "726316927303744606632582342819880309338057730153560069454941551",
+   "C_1e8": 5.7455652,
+   "C_1e6": 5.746375,
+   "seed": 152877702,
+   "found_by": "version 3, run seed152877702",
    "method": "forced progression",
-   "minutes": null,
-   "soft_missed": null,
-   "settings": null,
-   "D": "-2784373162744223869855453582296831820958036594838400048921340347",
+   "minutes": 3.0,
+   "soft_missed": [],
+   "settings": {
+    "minutes": 3.0,
+    "soft_last": 4,
+    "shortlist": 50000,
+    "to_1e7": 2000,
+    "to_1e8": 200,
+    "mask_to_sweep": null,
+    "keep_top": 300,
+    "seed": 152877702
+   },
+   "D": "-2905267709214978426530329371279521237352230920614240277819766203",
    "verified": {
-    "C_low": 5.70527,
-    "C_high": 5.722473,
-    "half_width_percent": 0.1505,
-    "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
-    "date": "2026-12-04"
-   }
-  },
-  "others": [],
-  "published": null
- },
- "64": {
-  "best": {
-   "A": "5525844002258811935225848616797864264480613048420612793340977611",
-   "C_1e8": 5.7323409,
-   "C_1e6": 5.731963,
-   "seed": 0,
-   "found_by": "version 1, main run",
-   "method": "forced progression",
-   "minutes": null,
-   "soft_missed": null,
-   "settings": null,
-   "D": "-22103376009035247740903394467191457057922452193682451173363910443",
-   "verified": {
-    "C_low": 5.723499,
-    "C_high": 5.740996,
-    "half_width_percent": 0.1526,
-    "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
-    "date": "2026-12-04"
-   }
-  },
-  "others": [],
-  "published": null
- },
- "65": {
-  "best": {
-   "A": "60562693588463245360776034512561267727493994917451341534037785711",
-   "C_1e8": 5.6995398,
-   "C_1e6": 5.696957,
-   "seed": 0,
-   "found_by": "version 1, main run",
-   "method": "forced progression",
-   "minutes": null,
-   "soft_missed": null,
-   "settings": null,
-   "D": "-242250774353852981443104138050245070909975979669805366136151142843",
-   "verified": {
-    "C_low": 5.690586,
-    "C_high": 5.708258,
-    "half_width_percent": 0.155,
-    "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
-    "date": "2026-12-04"
-   }
-  },
-  "others": [],
-  "published": null
- },
- "66": {
-  "best": {
-   "A": "260470824283469551572280997349980837989380068968974636643283422541",
-   "C_1e8": 5.766076,
-   "C_1e6": 5.766696,
-   "seed": 0,
-   "found_by": "version 1, main run",
-   "method": "forced progression",
-   "minutes": null,
-   "soft_missed": null,
-   "settings": null,
-   "D": "-1041883297133878206289123989399923351957520275875898546573133690163",
-   "verified": {
-    "C_low": 5.757107,
-    "C_high": 5.775155,
-    "half_width_percent": 0.1565,
-    "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
-    "date": "2026-12-04"
-   }
-  },
-  "others": [],
-  "published": null
- },
- "67": {
-  "best": {
-   "A": "5692638867789502439424869759082911752429357260822979031106745380161",
-   "C_1e8": 5.7554647,
-   "seed": 0,
-   "found_by": "round 3 (forced131_seed0), 10 minutes, no size limit",
-   "method": "forced progression",
-   "minutes": 10,
-   "soft_missed": null,
-   "settings": null,
-   "D": "-22770555471158009757699479036331647009717429043291916124426981520643",
-   "verified": {
-    "C_low": 5.746318,
-    "C_high": 5.76469,
-    "half_width_percent": 0.1596,
+    "C_low": 5.736872,
+    "C_high": 5.754174,
+    "half_width_percent": 0.1506,
     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
     "date": "2026-12-04"
    }
   },
   "others": [
+   {
+    "A": "696093290686055967463863395574207955239509148709600012230335087",
+    "C_1e8": 5.7138749,
+    "C_1e6": 5.713208,
+    "seed": 0,
+    "found_by": "version 1, main run",
+    "method": "forced progression",
+    "minutes": null,
+    "soft_missed": null,
+    "settings": null,
+    "D": "-2784373162744223869855453582296831820958036594838400048921340347",
+    "verified": {
+     "C_low": 5.70527,
+     "C_high": 5.722473,
+     "half_width_percent": 0.1505,
+     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+     "date": "2026-12-04"
+    }
+   }
+  ],
+  "published": null
+ },
+ "64": {
+  "best": {
+   "A": "5331805362673526672173807240082455505533642044383287792827404801",
+   "C_1e8": 5.7720427,
+   "C_1e6": 5.771461,
+   "seed": 152877702,
+   "found_by": "version 3, run seed152877702",
+   "method": "forced progression",
+   "minutes": 3.0,
+   "soft_missed": [],
+   "settings": {
+    "minutes": 3.0,
+    "soft_last": 4,
+    "shortlist": 50000,
+    "to_1e7": 2000,
+    "to_1e8": 200,
+    "mask_to_sweep": null,
+    "keep_top": 300,
+    "seed": 152877702
+   },
+   "D": "-21327221450694106688695228960329822022134568177533151171309619203",
+   "verified": {
+    "C_low": 5.763187,
+    "C_high": 5.780801,
+    "half_width_percent": 0.1526,
+    "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+    "date": "2026-12-04"
+   }
+  },
+  "others": [
+   {
+    "A": "5525844002258811935225848616797864264480613048420612793340977611",
+    "C_1e8": 5.7323409,
+    "C_1e6": 5.731963,
+    "seed": 0,
+    "found_by": "version 1, main run",
+    "method": "forced progression",
+    "minutes": null,
+    "soft_missed": null,
+    "settings": null,
+    "D": "-22103376009035247740903394467191457057922452193682451173363910443",
+    "verified": {
+     "C_low": 5.723499,
+     "C_high": 5.740996,
+     "half_width_percent": 0.1526,
+     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+     "date": "2026-12-04"
+    }
+   }
+  ],
+  "published": null
+ },
+ "65": {
+  "best": {
+   "A": "69039491847798331406886204450304249593157542822771419178521293781",
+   "C_1e8": 5.7614524,
+   "C_1e6": 5.764081,
+   "seed": 152877702,
+   "found_by": "version 3, run seed152877702",
+   "method": "forced progression",
+   "minutes": 3.0,
+   "soft_missed": [
+    277
+   ],
+   "settings": {
+    "minutes": 3.0,
+    "soft_last": 4,
+    "shortlist": 50000,
+    "to_1e7": 2000,
+    "to_1e8": 200,
+    "mask_to_sweep": null,
+    "keep_top": 300,
+    "seed": 152877702
+   },
+   "D": "-276157967391193325627544817801216998372630171291085676714085175123",
+   "verified": {
+    "C_low": 5.752469,
+    "C_high": 5.770348,
+    "half_width_percent": 0.1552,
+    "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+    "date": "2026-12-04"
+   }
+  },
+  "others": [
+   {
+    "A": "60562693588463245360776034512561267727493994917451341534037785711",
+    "C_1e8": 5.6995398,
+    "C_1e6": 5.696957,
+    "seed": 0,
+    "found_by": "version 1, main run",
+    "method": "forced progression",
+    "minutes": null,
+    "soft_missed": null,
+    "settings": null,
+    "D": "-242250774353852981443104138050245070909975979669805366136151142843",
+    "verified": {
+     "C_low": 5.690586,
+     "C_high": 5.708258,
+     "half_width_percent": 0.155,
+     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+     "date": "2026-12-04"
+    }
+   }
+  ],
+  "published": null
+ },
+ "66": {
+  "best": {
+   "A": "897280978772334606312548484304897512738302345431363072239150072491",
+   "C_1e8": 5.7672058,
+   "C_1e6": 5.765131,
+   "seed": 152877702,
+   "found_by": "version 3, run seed152877702",
+   "method": "forced progression",
+   "minutes": 3.0,
+   "soft_missed": [],
+   "settings": {
+    "minutes": 3.0,
+    "soft_last": 4,
+    "shortlist": 50000,
+    "to_1e7": 2000,
+    "to_1e8": 200,
+    "mask_to_sweep": null,
+    "keep_top": 300,
+    "seed": 152877702
+   },
+   "D": "-3589123915089338425250193937219590050953209381725452288956600289963",
+   "verified": {
+    "C_low": 5.758116,
+    "C_high": 5.776311,
+    "half_width_percent": 0.1577,
+    "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+    "date": "2026-12-04"
+   }
+  },
+  "others": [
+   {
+    "A": "260470824283469551572280997349980837989380068968974636643283422541",
+    "C_1e8": 5.766076,
+    "C_1e6": 5.766696,
+    "seed": 0,
+    "found_by": "version 1, main run",
+    "method": "forced progression",
+    "minutes": null,
+    "soft_missed": null,
+    "settings": null,
+    "D": "-1041883297133878206289123989399923351957520275875898546573133690163",
+    "verified": {
+     "C_low": 5.757107,
+     "C_high": 5.775155,
+     "half_width_percent": 0.1565,
+     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+     "date": "2026-12-04"
+    }
+   }
+  ],
+  "published": null
+ },
+ "67": {
+  "best": {
+   "A": "8300684108381593873041834575725188186796902762971983644444668545271",
+   "C_1e8": 5.7864884,
+   "C_1e6": 5.783868,
+   "seed": 152877702,
+   "found_by": "version 3, run seed152877702",
+   "method": "forced progression",
+   "minutes": 3.0,
+   "soft_missed": [],
+   "settings": {
+    "minutes": 3.0,
+    "soft_last": 4,
+    "shortlist": 50000,
+    "to_1e7": 2000,
+    "to_1e8": 200,
+    "mask_to_sweep": null,
+    "keep_top": 300,
+    "seed": 152877702
+   },
+   "D": "-33202736433526375492167338302900752747187611051887934577778674181083",
+   "verified": {
+    "C_low": 5.777311,
+    "C_high": 5.795826,
+    "half_width_percent": 0.16,
+    "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+    "date": "2026-12-04"
+   }
+  },
+  "others": [
+   {
+    "A": "5692638867789502439424869759082911752429357260822979031106745380161",
+    "C_1e8": 5.7554647,
+    "seed": 0,
+    "found_by": "round 3 (forced131_seed0), 10 minutes, no size limit",
+    "method": "forced progression",
+    "minutes": 10,
+    "soft_missed": null,
+    "settings": null,
+    "D": "-22770555471158009757699479036331647009717429043291916124426981520643",
+    "verified": {
+     "C_low": 5.746318,
+     "C_high": 5.76469,
+     "half_width_percent": 0.1596,
+     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+     "date": "2026-12-04"
+    }
+   },
    {
     "A": "5507186886454683050529229148717087363207580098952398410608019604171",
     "C_1e8": 5.7064916,
@@ -3285,6 +3453,29 @@
    }
   },
   "others": [
+   {
+    "A": "29048507902847919290608767934909821291258595325056484928543014536871",
+    "C_1e8": 5.7980462,
+    "C_1e6": 5.794894,
+    "seed": 152877702,
+    "found_by": "version 3, run seed152877702",
+    "method": "forced progression",
+    "minutes": 3.0,
+    "soft_missed": [
+     271
+    ],
+    "settings": {
+     "minutes": 3.0,
+     "soft_last": 4,
+     "shortlist": 50000,
+     "to_1e7": 2000,
+     "to_1e8": 200,
+     "mask_to_sweep": null,
+     "keep_top": 300,
+     "seed": 152877702
+    },
+    "D": "-116194031611391677162435071739639285165034381300225939714172058147483"
+   },
    {
     "A": "71996176904400732962344567067778753472844249345877015313365007167041",
     "C_1e8": 5.7552673,
@@ -3612,6 +3803,27 @@
     "D": "-2766571805788129726013240287824816231614565607439134439078899165254907"
    },
    {
+    "A": "261039858981069726109655295618087199825798910826860324171479626247631",
+    "C_1e8": 5.7962772,
+    "C_1e6": 5.796001,
+    "seed": 152877702,
+    "found_by": "version 3, run seed152877702",
+    "method": "forced progression",
+    "minutes": 3.0,
+    "soft_missed": [],
+    "settings": {
+     "minutes": 3.0,
+     "soft_last": 4,
+     "shortlist": 50000,
+     "to_1e7": 2000,
+     "to_1e8": 200,
+     "mask_to_sweep": null,
+     "keep_top": 300,
+     "seed": 152877702
+    },
+    "D": "-1044159435924278904438621182472348799303195643307441296685918504990523"
+   },
+   {
     "A": "400134121665472705663299650011077641501950247793555743062148321110511",
     "C_1e8": 5.7718148,
     "C_1e6": 5.772003,
@@ -3764,25 +3976,56 @@
  },
  "70": {
   "best": {
-   "A": "3741677400743099579626602598739828545048601642666914471788859782659387",
-   "C_1e8": 5.7672047,
-   "C_1e6": 5.76489,
-   "seed": 0,
-   "found_by": "version 1, main run",
+   "A": "3793779334928061037717435991430229904554465817541320862415432836562037",
+   "C_1e8": 5.817201,
+   "C_1e6": 5.817704,
+   "seed": 152877702,
+   "found_by": "version 3, run seed152877702",
    "method": "forced progression",
-   "minutes": null,
-   "soft_missed": null,
-   "settings": null,
-   "D": "-14966709602972398318506410394959314180194406570667657887155439130637547",
+   "minutes": 3.0,
+   "soft_missed": [
+    281
+   ],
+   "settings": {
+    "minutes": 3.0,
+    "soft_last": 4,
+    "shortlist": 50000,
+    "to_1e7": 2000,
+    "to_1e8": 200,
+    "mask_to_sweep": null,
+    "keep_top": 300,
+    "seed": 152877702
+   },
+   "D": "-15175117339712244150869743965720919618217863270165283449661731346248147",
    "verified": {
-    "C_low": 5.757668,
-    "C_high": 5.776831,
-    "half_width_percent": 0.1661,
+    "C_low": 5.807576,
+    "C_high": 5.826907,
+    "half_width_percent": 0.1662,
     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
     "date": "2026-12-04"
    }
   },
-  "others": [],
+  "others": [
+   {
+    "A": "3741677400743099579626602598739828545048601642666914471788859782659387",
+    "C_1e8": 5.7672047,
+    "C_1e6": 5.76489,
+    "seed": 0,
+    "found_by": "version 1, main run",
+    "method": "forced progression",
+    "minutes": null,
+    "soft_missed": null,
+    "settings": null,
+    "D": "-14966709602972398318506410394959314180194406570667657887155439130637547",
+    "verified": {
+     "C_low": 5.757668,
+     "C_high": 5.776831,
+     "half_width_percent": 0.1661,
+     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+     "date": "2026-12-04"
+    }
+   }
+  ],
   "published": {
    "C": 5.53388912,
    "A": "1762103599631244727222460212500958264206823876231233415836049593411047",
@@ -3791,25 +4034,54 @@
  },
  "71": {
   "best": {
-   "A": "99027705715197204095185568980707941907558724928555449412990822535850511",
-   "C_1e8": 5.7705182,
-   "C_1e6": 5.771213,
-   "seed": 0,
-   "found_by": "version 1, main run",
+   "A": "58206765366174600027953125452860089303276346280642094953977594239256381",
+   "C_1e8": 5.8018548,
+   "C_1e6": 5.802696,
+   "seed": 152877702,
+   "found_by": "version 3, run seed152877702",
    "method": "forced progression",
-   "minutes": null,
-   "soft_missed": null,
-   "settings": null,
-   "D": "-396110822860788816380742275922831767630234899714221797651963290143402043",
+   "minutes": 3.0,
+   "soft_missed": [],
+   "settings": {
+    "minutes": 3.0,
+    "soft_last": 4,
+    "shortlist": 50000,
+    "to_1e7": 2000,
+    "to_1e8": 200,
+    "mask_to_sweep": null,
+    "keep_top": 300,
+    "seed": 152877702
+   },
+   "D": "-232827061464698400111812501811440357213105385122568379815910376957025523",
    "verified": {
-    "C_low": 5.760731,
-    "C_high": 5.780286,
-    "half_width_percent": 0.1694,
+    "C_low": 5.791964,
+    "C_high": 5.811563,
+    "half_width_percent": 0.1689,
     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
     "date": "2026-12-04"
    }
   },
-  "others": [],
+  "others": [
+   {
+    "A": "99027705715197204095185568980707941907558724928555449412990822535850511",
+    "C_1e8": 5.7705182,
+    "C_1e6": 5.771213,
+    "seed": 0,
+    "found_by": "version 1, main run",
+    "method": "forced progression",
+    "minutes": null,
+    "soft_missed": null,
+    "settings": null,
+    "D": "-396110822860788816380742275922831767630234899714221797651963290143402043",
+    "verified": {
+     "C_low": 5.760731,
+     "C_high": 5.780286,
+     "half_width_percent": 0.1694,
+     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+     "date": "2026-12-04"
+    }
+   }
+  ],
   "published": {
    "C": 5.4432556,
    "A": "21719177193601578696736997815347704543821594196187847491739138831563611",
@@ -3818,94 +4090,214 @@
  },
  "72": {
   "best": {
-   "A": "505441176466476376427640634730934190580970726480040275209266975017241781",
-   "C_1e8": 5.7949334,
-   "C_1e6": 5.796674,
-   "seed": 0,
-   "found_by": "version 1, main run",
+   "A": "749678185463276322063103398592660632045529264186416923643502189866156977",
+   "C_1e8": 5.8333322,
+   "C_1e6": 5.833561,
+   "seed": 152877702,
+   "found_by": "version 3, run seed152877702",
    "method": "forced progression",
-   "minutes": null,
-   "soft_missed": null,
-   "settings": null,
-   "D": "-2021764705865905505710562538923736762323882905920161100837067900068967123",
+   "minutes": 3.0,
+   "soft_missed": [],
+   "settings": {
+    "minutes": 3.0,
+    "soft_last": 4,
+    "shortlist": 50000,
+    "to_1e7": 2000,
+    "to_1e8": 200,
+    "mask_to_sweep": null,
+    "keep_top": 300,
+    "seed": 152877702
+   },
+   "D": "-2998712741853105288252413594370642528182117056745667694574008759464627907",
    "verified": {
-    "C_low": 5.784952,
-    "C_high": 5.804779,
-    "half_width_percent": 0.1711,
+    "C_low": 5.823062,
+    "C_high": 5.843067,
+    "half_width_percent": 0.1715,
     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
     "date": "2026-12-04"
    }
   },
-  "others": [],
+  "others": [
+   {
+    "A": "505441176466476376427640634730934190580970726480040275209266975017241781",
+    "C_1e8": 5.7949334,
+    "C_1e6": 5.796674,
+    "seed": 0,
+    "found_by": "version 1, main run",
+    "method": "forced progression",
+    "minutes": null,
+    "soft_missed": null,
+    "settings": null,
+    "D": "-2021764705865905505710562538923736762323882905920161100837067900068967123",
+    "verified": {
+     "C_low": 5.784952,
+     "C_high": 5.804779,
+     "half_width_percent": 0.1711,
+     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+     "date": "2026-12-04"
+    }
+   }
+  ],
   "published": null
  },
  "73": {
   "best": {
-   "A": "4930086149032462293175656011319283259095354411299219530735265798615154091",
-   "C_1e8": 5.803337,
-   "C_1e6": 5.803897,
-   "seed": 0,
-   "found_by": "version 1, main run",
+   "A": "3719084023233097159377042612833052490100517556866712701280541526081827141",
+   "C_1e8": 5.812438,
+   "C_1e6": 5.813546,
+   "seed": 152877702,
+   "found_by": "version 3, run seed152877702",
    "method": "forced progression",
-   "minutes": null,
-   "soft_missed": null,
-   "settings": null,
-   "D": "-19720344596129849172702624045277133036381417645196878122941063194460616363",
+   "minutes": 3.0,
+   "soft_missed": [
+    307
+   ],
+   "settings": {
+    "minutes": 3.0,
+    "soft_last": 4,
+    "shortlist": 50000,
+    "to_1e7": 2000,
+    "to_1e8": 200,
+    "mask_to_sweep": null,
+    "keep_top": 300,
+    "seed": 152877702
+   },
+   "D": "-14876336092932388637508170451332209960402070227466850805122166104327308563",
    "verified": {
-    "C_low": 5.793165,
-    "C_high": 5.813287,
-    "half_width_percent": 0.1734,
+    "C_low": 5.802326,
+    "C_high": 5.822447,
+    "half_width_percent": 0.1731,
     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
     "date": "2026-12-04"
    }
   },
-  "others": [],
+  "others": [
+   {
+    "A": "4930086149032462293175656011319283259095354411299219530735265798615154091",
+    "C_1e8": 5.803337,
+    "C_1e6": 5.803897,
+    "seed": 0,
+    "found_by": "version 1, main run",
+    "method": "forced progression",
+    "minutes": null,
+    "soft_missed": null,
+    "settings": null,
+    "D": "-19720344596129849172702624045277133036381417645196878122941063194460616363",
+    "verified": {
+     "C_low": 5.793165,
+     "C_high": 5.813287,
+     "half_width_percent": 0.1734,
+     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+     "date": "2026-12-04"
+    }
+   }
+  ],
   "published": null
  },
  "74": {
   "best": {
-   "A": "48262638354187989776735509839548810280633150710752853482298070774972667661",
-   "C_1e8": 5.7361936,
-   "C_1e6": 5.736304,
-   "seed": 0,
-   "found_by": "version 1, main run",
+   "A": "37037963863881973283830192723284657765301155736900238987232108205414045451",
+   "C_1e8": 5.8309381,
+   "C_1e6": 5.829953,
+   "seed": 152877702,
+   "found_by": "version 3, run seed152877702",
    "method": "forced progression",
-   "minutes": null,
-   "soft_missed": null,
-   "settings": null,
-   "D": "-193050553416751959106942039358195241122532602843011413929192283099890670643",
+   "minutes": 3.0,
+   "soft_missed": [
+    281
+   ],
+   "settings": {
+    "minutes": 3.0,
+    "soft_last": 4,
+    "shortlist": 50000,
+    "to_1e7": 2000,
+    "to_1e8": 200,
+    "mask_to_sweep": null,
+    "keep_top": 300,
+    "seed": 152877702
+   },
+   "D": "-148151855455527893135320770893138631061204622947600955948928432821656181803",
    "verified": {
-    "C_low": 5.726147,
-    "C_high": 5.746301,
-    "half_width_percent": 0.1757,
+    "C_low": 5.820748,
+    "C_high": 5.841204,
+    "half_width_percent": 0.1754,
     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
     "date": "2026-12-04"
    }
   },
-  "others": [],
+  "others": [
+   {
+    "A": "48262638354187989776735509839548810280633150710752853482298070774972667661",
+    "C_1e8": 5.7361936,
+    "C_1e6": 5.736304,
+    "seed": 0,
+    "found_by": "version 1, main run",
+    "method": "forced progression",
+    "minutes": null,
+    "soft_missed": null,
+    "settings": null,
+    "D": "-193050553416751959106942039358195241122532602843011413929192283099890670643",
+    "verified": {
+     "C_low": 5.726147,
+     "C_high": 5.746301,
+     "half_width_percent": 0.1757,
+     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+     "date": "2026-12-04"
+    }
+   }
+  ],
   "published": null
  },
  "75": {
   "best": {
-   "A": "313999473218087110127286842626131184207331789399797738024343366325811417391",
-   "C_1e8": 5.8047476,
-   "C_1e6": 5.803915,
-   "seed": 0,
-   "found_by": "version 1, main run",
+   "A": "961888759436832244794603221472802939298558217064524244617974410733681501351",
+   "C_1e8": 5.812983,
+   "C_1e6": 5.810889,
+   "seed": 152877702,
+   "found_by": "version 3, run seed152877702",
    "method": "forced progression",
-   "minutes": null,
-   "soft_missed": null,
-   "settings": null,
-   "D": "-1255997892872348440509147370504524736829327157599190952097373465303245669563",
+   "minutes": 3.0,
+   "soft_missed": [],
+   "settings": {
+    "minutes": 3.0,
+    "soft_last": 4,
+    "shortlist": 50000,
+    "to_1e7": 2000,
+    "to_1e8": 200,
+    "mask_to_sweep": null,
+    "keep_top": 300,
+    "seed": 152877702
+   },
+   "D": "-3847555037747328979178412885891211757194232868258096978471897642934726005403",
    "verified": {
-    "C_low": 5.794471,
-    "C_high": 5.815084,
-    "half_width_percent": 0.1776,
+    "C_low": 5.802521,
+    "C_high": 5.823294,
+    "half_width_percent": 0.1787,
     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
     "date": "2026-12-04"
    }
   },
-  "others": [],
+  "others": [
+   {
+    "A": "313999473218087110127286842626131184207331789399797738024343366325811417391",
+    "C_1e8": 5.8047476,
+    "C_1e6": 5.803915,
+    "seed": 0,
+    "found_by": "version 1, main run",
+    "method": "forced progression",
+    "minutes": null,
+    "soft_missed": null,
+    "settings": null,
+    "D": "-1255997892872348440509147370504524736829327157599190952097373465303245669563",
+    "verified": {
+     "C_low": 5.794471,
+     "C_high": 5.815084,
+     "half_width_percent": 0.1776,
+     "assumption": "Riemann hypothesis for L(s, chi_D) (reported proven, Lean, 20 Nov 2026)",
+     "date": "2026-12-04"
+    }
+   }
+  ],
   "published": null
  },
  "76": {

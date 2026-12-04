@@ -43,6 +43,10 @@ def known():
         stores.append(d.get("sizes", {}))
         stores += [s for t, s in d.get("reruns", {}).items()]
         stores += [s for t, s in d.get("runs", {}).items() if t != TAG]
+    for name in ("gpu_forced131_seed0.json", "gpu_forced401_seed0.json"):   # round 3's ten-minute searches
+        for c in (read(name) or {}).get("candidates", []):
+            D = len(str(c["A"]))
+            k[D] = max(k.get(D, 0), c["C_1e8"])
     for s in stores:
         for key, r in s.items():
             if key.isdigit() and best(r):
