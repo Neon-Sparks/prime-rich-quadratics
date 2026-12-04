@@ -28,13 +28,13 @@ every time the record is updated.
 | 29 | **5.5306419** | 5.07451231 | +0.4561 | version 1, main run | Jacobson & Williams 2003 |
 | 30 | **5.5025902** | 5.24106505 | +0.2615 | version 1, main run | Jacobson & Williams 2003 |
 | 39 | **5.6834** | 5.4660941 | +0.2173 | version 3, seed 152877702 | Jacobson & Williams 2003 |
-| 48 | **5.6713** | 5.3702415 | +0.3010 | version 4, seed 819237001 | Jacobson & Williams 2003 |
-| 49 | **5.6961** | 5.19553338 | +0.5005 | version 3, seed 152877702 | Jacobson & Williams 2003 |
-| 59 | **5.7564** | 5.48239469 | +0.2740 | version 3, seed 152877702 | Jacobson & Williams 2003 |
+| 48 | **5.6922** | 5.3702415 | +0.3220 | version 4, seed 779808561 | Jacobson & Williams 2003 |
+| 49 | **5.7345** | 5.19553338 | +0.5389 | version 4, seed 779808561 | Jacobson & Williams 2003 |
+| 59 | **5.7871** | 5.48239469 | +0.3047 | version 4, seed 779808561 | Jacobson & Williams 2003 |
 | 68 | **5.8139** | 5.38920304 | +0.4247 | round 3, 10-minute search | Jacobson & Williams 2003 |
 | 69 | **5.8420** | 5.41351382 | +0.4285 | round 3, 10-minute search | Jacobson & Williams 2003 |
 | 70 | **5.8172** | 5.53388912 | +0.2833 | version 3, seed 152877702 | Jacobson & Williams 2003 |
-| 71 | **5.8019** | 5.4432556 | +0.3586 | version 3, seed 152877702 | Jacobson & Williams 2003 |
+| 71 | **5.8388** | 5.4432556 | +0.3955 | version 4, seed 779808561 | Jacobson & Williams 2003 |
 <!-- table:end -->
 
 Values to seven decimals at 36 digits and below are exact, from the class number; the others are the product over
@@ -82,7 +82,7 @@ All in [`software/`](software/). Each version is kept and can still be run.
 | 1 | `gpu_quadratics.py` | `quadratic_digits.py` | every odd A at 2 to 12 digits; sweeps at 13 to 19; above that, A forced to avoid every prime up to a bound, then filtered on the card |
 | 2 | `gpu_quadratics_focus.py` | `quadratic_digits_v2.py` | only the part of each progression that has the right number of digits; 1.1 to 2.9 times faster, same results |
 | 3 | `gpu_quadratics_soft.py` | `quadratic_digits_v3.py` | "soft" filters: one miss allowed among the last few filter primes, scored exactly; a fresh, recorded seed for every run |
-| 4 | `gpu_quadratics_budget.py` | `quadratic_digits_v4.py` | a penalty budget: any misses whose combined cost stays below a set share of C; at 2%, its first run (seed 819237001, 13 to 75 digits) beat our earlier best at 20 of 56 sizes from 20 digits up |
+| 4 | `gpu_quadratics_budget.py` | `quadratic_digits_v4.py` | a penalty budget: any misses whose combined cost stays below a set share of C; at 2%, two runs from 13 to 75 digits (seeds 819237001 and 779808561) beat our earlier best at 20 and 16 of 56 sizes from 20 digits up |
 
 Other tools: `quadratic_record.py` (builds the record), `verify_best.py` and `bach_bound.py` (proven ranges),
 `certify.py` and `certify_best.py` (class numbers), `check_constant.py` (C of any A), `ceiling_quadratic.py` (the
