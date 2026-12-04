@@ -1,6 +1,6 @@
 """Watches one version 3 or 4 run stored under runs/TAG in results/quadratic_digits_v3.json or _v4.json and prints one line per
-batch of finished sizes, each compared with the best known to us at that size before this run (every version and
-run, our earlier searches, published values). Exits when sizes D1..D2 are all done.
+batch of finished sizes, each compared with our own best at that size before this run (every version and
+run, our earlier searches; published values shown separately). Exits when sizes D1..D2 are all done.
 
   python software/watch_run.py TAG D1 D2 [BATCH] [SKIP_TO]
 """
@@ -31,12 +31,15 @@ def read(name):
         return None
 
 
+PUB = {}
+for _line in open(os.path.join(RES, "round58_published.md"), encoding="utf-8"):
+    _m = re.match(r"\|\s*(\d+)\s*\|\s*(\d\.\d+)\s*\|", _line)
+    if _m:
+        PUB[int(_m.group(1))] = max(PUB.get(int(_m.group(1)), 0), float(_m.group(2)))
+
+
 def known():
-    k = {19: 5.4415815, 69: 5.84198, 182: 6.29257}
-    for line in open(os.path.join(RES, "round58_published.md"), encoding="utf-8"):
-        m = re.match(r"\|\s*(\d+)\s*\|\s*(\d\.\d+)\s*\|", line)
-        if m:
-            k[int(m.group(1))] = max(k.get(int(m.group(1)), 0), float(m.group(2)))
+    k = {}                                 # our own results only (user: "Change it to our best"); published shown apart
     stores = []
     for name in ("quadratic_digits.json", "quadratic_digits_v2.json", "quadratic_digits_v3.json", "quadratic_digits_v4.json"):
         d = read(name) or {}
@@ -77,8 +80,12 @@ while True:
                 continue
             up += c > k + 1e-6
             down += c < k - 1e-6
-            parts.append(f"{D}: {c:.4f} ({c - k:+.4f})")
-        print(f"sizes {new[0]}-{new[-1]} done ({len(done)} of {total}): above best known at {up}, below at {down}; "
+            b0 = s[str(D)]["best"][0]
+            tag = "NEW BEST " if c > k + 1e-6 else ""
+            pub = f", published {PUB[D]:.4f} ({c - PUB[D]:+.4f})" if D in PUB else ""
+            sd = f", seed {b0['seed']}" if b0.get("seed") is not None else ""
+            parts.append(f"{D}: {tag}{c:.4f} (our best {k:.4f}, {c - k:+.4f}{pub}{sd})")
+        print(f"sizes {new[0]}-{new[-1]} done ({len(done)} of {total}): above our best at {up}, below at {down}; "
               + "; ".join(parts), flush=True)
         shown.update(new)
     if len(done) >= total:

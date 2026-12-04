@@ -198,9 +198,18 @@ LEDGER = os.path.join(_paths.ROOT, "results", "quadratic_runs_ledger.txt")
 
 
 def new_seed():
-    """A fresh starting seed for a run (1 to 10^9), drawn from the operating system's random source."""
+    """A fresh starting seed for a run (1 to 10^9), drawn from the operating system's random source. A run uses the
+    seeds S, S+1, S+2, ... (up to about 50 at a size), so a seed within 10,000 of any seed in the ledger is drawn again:
+    no two runs ever search the same progressions."""
+    import re
     import secrets
-    return secrets.randbelow(10 ** 9) + 1
+    used = []
+    if os.path.exists(LEDGER):
+        used = [int(x) for x in re.findall(r"seed (\d+)", open(LEDGER, encoding="utf-8").read())]
+    while True:
+        s = secrets.randbelow(10 ** 9) + 1
+        if all(abs(s - u) > 10_000 for u in used):
+            return s
 
 
 def ledger(line):

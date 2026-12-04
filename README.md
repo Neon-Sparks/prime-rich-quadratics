@@ -15,22 +15,36 @@ computed, the exact C from the class number. The same table as tab-separated val
 [`results/quadratic_best_by_digits.tsv`](results/quadratic_best_by_digits.tsv); both are written by the same program
 every time the record is updated.
 
-| digits of A | our best C | published best C (A > 0) | source of the published value |
-|---|---|---|---|
-| 13 | 4.8634109 | 4.8634109 (the same A) | Fung & Williams 1990 |
-| 15 | 5.1428904 | 5.0978921 | Fung & Williams 1990 |
-| 14 | 5.0475780 | 4.9711959 | Fung & Williams 1990 |
-| 16 | 5.2241725 | 4.9753684 | Jacobson 1995; Jacobson & Williams 2003 |
-| 17 | 5.2198576 | 5.0766794 | Jacobson 1995; Jacobson & Williams 2003 |
-| 19 | **5.4415815** | 5.3670819 | Jacobson 1995; Jacobson & Williams 2003 |
-| 30 | 5.5025902 | 5.24106505 | Jacobson & Williams 2003 |
-| 39 | 5.6834 | 5.46609410 | Jacobson & Williams 2003 |
-| 59 | 5.7122 | 5.48239469 | Jacobson & Williams 2003 |
-| 70 | 5.7672 | 5.53388912 | Jacobson & Williams 2003 |
+<!-- table:start -->
+| digits of A | our best C | published best C (A > 0) | ours minus published | found by | source of the published value |
+|---|---|---|---|---|---|
+| 13 | 4.8634109 | 4.8634109 (the same A) | 0 | version 1, main run | Fung & Williams 1990; Jacobson 1995 |
+| 14 | **5.0475780** | 4.9711959 | +0.0764 | version 1, main run | Fung & Williams 1990; Jacobson 1995 |
+| 15 | **5.1428904** | 5.0978921 | +0.0450 | version 1, main run | Fung & Williams 1990; Jacobson 1995 |
+| 16 | **5.2241725** | 4.9753684 | +0.2488 | version 1, main run | Jacobson 1995; Jacobson & Williams 2003 |
+| 17 | **5.2198576** | 5.0766794 | +0.1432 | version 3, main run (seed 0) | Jacobson 1995; Jacobson & Williams 2003 |
+| 18 | 5.2765336 | 5.2765336 (the same A) | 0 | version 1, main run | Jacobson 1995; Jacobson & Williams 2003 |
+| 19 | **5.4415815** | 5.3670819 | +0.0745 | version 2, rerun target | Jacobson 1995; Jacobson & Williams 2003 |
+| 29 | **5.5306419** | 5.07451231 | +0.4561 | version 1, main run | Jacobson & Williams 2003 |
+| 30 | **5.5025902** | 5.24106505 | +0.2615 | version 1, main run | Jacobson & Williams 2003 |
+| 39 | **5.6834** | 5.4660941 | +0.2173 | version 3, seed 152877702 | Jacobson & Williams 2003 |
+| 48 | **5.6713** | 5.3702415 | +0.3010 | version 4, seed 819237001 | Jacobson & Williams 2003 |
+| 49 | **5.6961** | 5.19553338 | +0.5005 | version 3, seed 152877702 | Jacobson & Williams 2003 |
+| 59 | **5.7564** | 5.48239469 | +0.2740 | version 3, seed 152877702 | Jacobson & Williams 2003 |
+| 68 | **5.8139** | 5.38920304 | +0.4247 | round 3, 10-minute search | Jacobson & Williams 2003 |
+| 69 | **5.8420** | 5.41351382 | +0.4285 | round 3, 10-minute search | Jacobson & Williams 2003 |
+| 70 | **5.8172** | 5.53388912 | +0.2833 | version 3, seed 152877702 | Jacobson & Williams 2003 |
+| 71 | **5.8019** | 5.4432556 | +0.3586 | version 3, seed 152877702 | Jacobson & Williams 2003 |
+<!-- table:end -->
 
 Values to seven decimals at 36 digits and below are exact, from the class number; the others are the product over
 primes below 10⁸, accurate to about three or four decimals. Published values are on the same scale (the OEIS uses
 twice this scale).
+
+![Our best C at each size of A, coloured by the program that found it, with the published values](paper/figures/fig_quadratic_digits.png)
+
+Each run also has its own graph in [`paper/figures/`](paper/figures/) (`run_seed….png`): that run against our best
+from every other run and the published values.
 
 The 19-digit formula:
 
@@ -68,7 +82,7 @@ All in [`software/`](software/). Each version is kept and can still be run.
 | 1 | `gpu_quadratics.py` | `quadratic_digits.py` | every odd A at 2 to 12 digits; sweeps at 13 to 19; above that, A forced to avoid every prime up to a bound, then filtered on the card |
 | 2 | `gpu_quadratics_focus.py` | `quadratic_digits_v2.py` | only the part of each progression that has the right number of digits; 1.1 to 2.9 times faster, same results |
 | 3 | `gpu_quadratics_soft.py` | `quadratic_digits_v3.py` | "soft" filters: one miss allowed among the last few filter primes, scored exactly; a fresh, recorded seed for every run |
-| 4 | `gpu_quadratics_budget.py` | `quadratic_digits_v4.py` | a penalty budget: any misses whose combined cost stays below a set share of C (under test) |
+| 4 | `gpu_quadratics_budget.py` | `quadratic_digits_v4.py` | a penalty budget: any misses whose combined cost stays below a set share of C; at 2%, its first run (seed 819237001, 13 to 75 digits) beat our earlier best at 20 of 56 sizes from 20 digits up |
 
 Other tools: `quadratic_record.py` (builds the record), `verify_best.py` and `bach_bound.py` (proven ranges),
 `certify.py` and `certify_best.py` (class numbers), `check_constant.py` (C of any A), `ceiling_quadratic.py` (the
