@@ -9,7 +9,7 @@
     --bg: #f6f5f1; --panel: #ffffff; --ink: #1e242b; --muted: #59636e; --line: #d8d4cb;
     --accent: #2b5f8e; --accent-ink: #ffffff; --accent-soft: #e6eef6;
     --ok: #2d6a3e; --ok-soft: #e5f1e8; --bad: #9a2f2f; --bad-soft: #f7e6e4; --warn: #7d5300; --warn-soft: #f8efd9;
-    --v1: #2b5f8e; --v2: #b0632a; --v3: #6b5a8e; --pub: #4f7a3a; --band: #e3dfd5; --mid: #8a8478;
+    --v1: #2b5f8e; --v2: #b0632a; --v3: #6b5a8e; --pub: #4f7a3a; --all: #a23b5b; --band: #e3dfd5; --mid: #8a8478;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -67,7 +67,11 @@
   .above { color: var(--ok); font-weight: 600; }
   .below { color: var(--muted); }
   .poor { color: var(--bad); font-weight: 600; }
-  .chart { width: 100%; height: auto; display: block; }
+  .chart { width: 100%; height: auto; display: block; cursor: crosshair; touch-action: pan-y; user-select: none; }
+  .zoombar { margin: 0 0 6px; gap: 6px; }
+  .zoombar input[type=number] { width: 76px; padding: 3px 6px; }
+  .chartread { min-height: 1.6em; margin: 4px 0 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chartread b { color: var(--ink); }
   .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: .85rem; margin: 4px 0 8px; }
   .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -118,11 +122,24 @@
     <span style="--c: var(--v1)">Version 1 best</span>
     <span style="--c: var(--v2)">Version 2 best</span>
     <span style="--c: var(--v3)">Version 3 best</span>
+    <span style="--c: var(--all)">Best of all runs</span>
     <span style="--c: var(--pub)">Published</span>
     <span style="--c: var(--band)">Model: 10% to 90% range</span>
     <span style="--c: var(--mid)">Model: middle</span>
   </div>
+  <div class="row zoombar" aria-label="Zoom">
+    <label for="zx0" style="font-weight:400">Digits from</label><input id="zx0" type="number" min="2" max="183" step="1">
+    <label for="zx1" style="font-weight:400">to</label><input id="zx1" type="number" min="2" max="183" step="1">
+    <button id="zapply" type="button" class="small">Zoom</button>
+    <button id="zleft" type="button" class="small" title="Move left">&larr;</button>
+    <button id="zright" type="button" class="small" title="Move right">&rarr;</button>
+    <button id="zout" type="button" class="small">Zoom out</button>
+    <button id="zall" type="button" class="small">Show all</button>
+    <label style="font-weight:400"><input id="showmodel" type="checkbox" checked> model band</label>
+    <span class="muted small">Drag across the chart to zoom in; Ctrl + mouse wheel (or a pinch on a trackpad) zooms too; double-click shows all. The height scale fits what is in view.</span>
+  </div>
   <div id="chart" class="muted">Reading the results...</div>
+  <div id="chartread" class="small chartread" aria-live="polite">Point at the chart to read the values at one size.</div>
   <div class="row" style="margin:10px 0 6px">
     <button id="refreshres" type="button">Read the results again</button>
     <label style="font-weight:400"><input id="onlypub" type="checkbox"> only sizes with a published value</label>
@@ -263,54 +280,164 @@ async function check() {
 
 // ---------- results ----------
 function bestC(r) { return r.v1 ? r.v1.C : null; }
-function drawChart(rs) {
-  const W = 1000, H = 380, L = 52, R = 14, T = 14, B = 40;
-  const ds = rs.map((r) => r.digits);
-  const xmin = 2, xmax = Math.max(150, ...ds);
-  const vals = [];
-  for (const r of rs) {
-    for (const v of [r.v1 && r.v1.C, r.v2 && r.v2.C, r.v3 && r.v3.C, r.published && r.published.C, r.model && r.model.p10, r.model && r.model.p90]) if (v) vals.push(v);
+// ---------- chart, with zoom ----------
+const CW = 1000, CH = 380, CL = 58, CR = 14, CT = 14, CB = 40;
+let zoom = null;                       // null = everything; otherwise [first digit, last digit] in view
+function fullRange(rs) { return [2, Math.max(150, ...rs.map((r) => r.digits))]; }
+function niceStep(span, want) {        // a round tick step giving about `want` ticks over `span`
+  const raw = span / want, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  for (const m of [1, 2, 2.5, 5, 10]) if (raw <= m * p) return m * p;
+  return 10 * p;
+}
+function bestAll(r) {
+  const cs = [r.v1, r.v2, r.v3].filter(Boolean).map((b) => b.C).concat((r.reruns || []).map((b) => b.C)).filter((c) => c);
+  return cs.length ? Math.max(...cs) : null;
+}
+function seriesVals(r) {
+  const v = [r.v1 && r.v1.C, r.v2 && r.v2.C, r.v3 && r.v3.C, bestAll(r), r.published && r.published.C];
+  return $("showmodel").checked ? v.concat([r.model && r.model.p10, r.model && r.model.p90]) : v;
+}
+function setZoom(x0, x1) {
+  const [a, b] = fullRange(rows);
+  if (x0 === null) { zoom = null; } else {
+    x0 = Math.max(a, Math.min(x0, b)); x1 = Math.max(a, Math.min(x1, b));
+    if (x1 - x0 < 3) { const m = (x0 + x1) / 2; x0 = Math.max(a, m - 1.5); x1 = Math.min(b, x0 + 3); }
+    zoom = (x0 <= a && x1 >= b) ? null : [x0, x1];
   }
-  if (!vals.length) { $("chart").textContent = "No results to draw."; return; }
-  const ymin = Math.floor(Math.min(...vals) * 2) / 2, ymax = Math.ceil(Math.max(...vals) * 2) / 2;
+  drawChart(rows);
+}
+function drawChart(rs) {
+  const W = CW, H = CH, L = CL, R = CR, T = CT, B = CB;
+  const [fa, fb] = fullRange(rs);
+  const [xmin, xmax] = zoom || [fa, fb];
+  $("zx0").value = Math.round(xmin); $("zx1").value = Math.round(xmax);
+  const inView = rs.filter((r) => r.digits >= xmin - 1 && r.digits <= xmax + 1);
+  const vals = [];
+  for (const r of inView) for (const v of seriesVals(r)) if (v) vals.push(v);
+  if (!vals.length) {
+    if (!rs.length) { $("chart").textContent = "No results to draw."; return; }
+    for (const r of rs) for (const v of seriesVals(r)) if (v) vals.push(v);
+  }
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (hi - lo < 0.02) { lo -= 0.01; hi += 0.01; }
+  const pad = (hi - lo) * 0.06;
+  const ystep = niceStep(hi - lo + 2 * pad, 6);
+  const ymin = Math.floor((lo - pad) / ystep) * ystep, ymax = Math.ceil((hi + pad) / ystep) * ystep;
+  const ydec = Math.max(1, Math.min(4, -Math.floor(Math.log10(ystep) + 1e-9)));
   const X = (d) => L + (d - xmin) / (xmax - xmin) * (W - L - R);
   const Y = (c) => T + (ymax - c) / (ymax - ymin) * (H - T - B);
   const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img",
-    "aria-label": "Best constant C against the number of digits of A" });
-  for (let c = ymin; c <= ymax + 1e-9; c += 0.5) {
+    "aria-label": `Best constant C against the number of digits of A, ${Math.round(xmin)} to ${Math.round(xmax)} digits` });
+  const defs = svg("defs", {}), clip = svg("clipPath", { id: "plotclip" });
+  clip.append(svg("rect", { x: L, y: T, width: W - L - R, height: H - T - B }));
+  defs.append(clip); s.append(defs);
+  for (let c = ymin; c <= ymax + ystep * 1e-6; c += ystep) {
     s.append(svg("line", { x1: L, x2: W - R, y1: Y(c), y2: Y(c), stroke: "#ebe8e1" }));
-    const t = svg("text", { x: L - 6, y: Y(c) + 4, "text-anchor": "end", "font-size": 12, fill: "#59636e" }); t.textContent = c.toFixed(1); s.append(t);
+    const t = svg("text", { x: L - 6, y: Y(c) + 4, "text-anchor": "end", "font-size": 12, fill: "#59636e" }); t.textContent = c.toFixed(ydec); s.append(t);
   }
-  for (let d = 10; d <= xmax; d += 10) {
+  const xstep = Math.max(1, niceStep(xmax - xmin, 12));
+  for (let d = Math.ceil(xmin / xstep) * xstep; d <= xmax + 1e-9; d += xstep) {
     const t = svg("text", { x: X(d), y: H - B + 16, "text-anchor": "middle", "font-size": 12, fill: "#59636e" }); t.textContent = d; s.append(t);
     s.append(svg("line", { x1: X(d), x2: X(d), y1: H - B, y2: H - B + 4, stroke: "#8a8478" }));
   }
+  const plot = svg("g", { "clip-path": "url(#plotclip)" });
   const xl = svg("text", { x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle", "font-size": 13, fill: "#1e242b" }); xl.textContent = "digits of A"; s.append(xl);
   const yl = svg("text", { x: 14, y: (T + H - B) / 2, "text-anchor": "middle", "font-size": 13, fill: "#1e242b", transform: `rotate(-90 14 ${(T + H - B) / 2})` }); yl.textContent = "C"; s.append(yl);
   s.append(svg("line", { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: "#8a8478" }));
   const m = rs.filter((r) => r.model && r.model.p10 && r.model.p90);
-  if (m.length) {
+  if (m.length && $("showmodel").checked) {
     const top = m.map((r) => `${X(r.digits)},${Y(r.model.p90)}`), bot = m.slice().reverse().map((r) => `${X(r.digits)},${Y(r.model.p10)}`);
-    s.append(svg("polygon", { points: top.concat(bot).join(" "), fill: "#e3dfd5" }));
-    s.append(svg("polyline", { points: m.map((r) => `${X(r.digits)},${Y(r.model.median)}`).join(" "), fill: "none", stroke: "#8a8478", "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
+    plot.append(svg("polygon", { points: top.concat(bot).join(" "), fill: "#e3dfd5" }));
+    plot.append(svg("polyline", { points: m.map((r) => `${X(r.digits)},${Y(r.model.median)}`).join(" "), fill: "none", stroke: "#8a8478", "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
   }
   const line = (get, color) => {
     const pts = rs.filter((r) => get(r)).map((r) => `${X(r.digits)},${Y(get(r))}`);
-    if (pts.length) s.append(svg("polyline", { points: pts.join(" "), fill: "none", stroke: color, "stroke-width": 1.8 }));
+    if (pts.length) plot.append(svg("polyline", { points: pts.join(" "), fill: "none", stroke: color, "stroke-width": 1.8 }));
   };
   line((r) => r.v1 && r.v1.C, "#2b5f8e");
   line((r) => r.v2 && r.v2.C, "#b0632a");
   line((r) => r.v3 && r.v3.C, "#6b5a8e");
+  line(bestAll, "#a23b5b");
+  const close = xmax - xmin <= 60, rad = xmax - xmin <= 25 ? 4 : 2.5;
   for (const r of rs) {
-    if (r.v2 && r.v2.C) s.append(svg("circle", { cx: X(r.digits), cy: Y(r.v2.C), r: 2.5, fill: "#b0632a" }));
-    if (r.v3 && r.v3.C) s.append(svg("circle", { cx: X(r.digits), cy: Y(r.v3.C), r: 2.5, fill: "#6b5a8e" }));
+    if (close && r.v1 && r.v1.C) plot.append(svg("circle", { cx: X(r.digits), cy: Y(r.v1.C), r: rad, fill: "#2b5f8e" }));
+    if (r.v2 && r.v2.C) plot.append(svg("circle", { cx: X(r.digits), cy: Y(r.v2.C), r: rad, fill: "#b0632a" }));
+    if (r.v3 && r.v3.C) plot.append(svg("circle", { cx: X(r.digits), cy: Y(r.v3.C), r: rad, fill: "#6b5a8e" }));
+    const ba = bestAll(r);
+    if (close && ba) plot.append(svg("circle", { cx: X(r.digits), cy: Y(ba), r: rad, fill: "#a23b5b" }));
     if (r.published && r.published.C) {
       const c = svg("rect", { x: X(r.digits) - 4, y: Y(r.published.C) - 4, width: 8, height: 8, fill: "#4f7a3a" });
-      const t = svg("title", {}); t.textContent = r.digits + " digits: published C = " + r.published.C; c.append(t); s.append(c);
+      const t = svg("title", {}); t.textContent = r.digits + " digits: published C = " + r.published.C; c.append(t); plot.append(c);
     }
   }
+  s.append(plot);
+  const guide = svg("line", { x1: 0, x2: 0, y1: T, y2: H - B, stroke: "#1e242b", "stroke-width": 1, "stroke-dasharray": "3 3", visibility: "hidden" });
+  const sel = svg("rect", { x: 0, y: T, width: 0, height: H - T - B, fill: "#2b5f8e", "fill-opacity": 0.12, stroke: "#2b5f8e", visibility: "hidden" });
+  s.append(guide, sel);
+  wireChart(s, { X, xmin, xmax, L, R, W, guide, sel, rs });
   $("chart").className = "";
   $("chart").replaceChildren(s);
+}
+function chartDigit(s, ev, g) {         // the digit under the pointer, from the pointer's position
+  const box = s.getBoundingClientRect();
+  const vx = (ev.clientX - box.left) / box.width * CW;
+  const f = Math.max(0, Math.min(1, (vx - g.L) / (g.W - g.L - g.R)));
+  return g.xmin + f * (g.xmax - g.xmin);
+}
+function readOut(r) {
+  if (!r) { $("chartread").textContent = "Point at the chart to read the values at one size."; return; }
+  const parts = [el("b", {}, r.digits + " digits:")];
+  const add = (name, v) => { if (v) parts.push(" " + name + " " + Number(v).toFixed(5) + ";"); };
+  add("version 1", r.v1 && r.v1.C); add("version 2", r.v2 && r.v2.C); add("version 3", r.v3 && r.v3.C);
+  const best = bestAll(r);
+  if (best) parts.push(" best of all runs " + best.toFixed(5) + ";");
+  if (r.published && r.published.C) parts.push(" published " + Number(r.published.C).toFixed(5) +
+      (best ? " (ours " + (best - r.published.C >= 0 ? "+" : "") + (best - r.published.C).toFixed(4) + ")" : "") + ";");
+  if (r.model && r.model.p10) parts.push(" model 10% to 90%: " + r.model.p10.toFixed(3) + " to " + r.model.p90.toFixed(3));
+  $("chartread").replaceChildren(...parts);
+}
+function wireChart(s, g) {
+  let start = null;
+  const byDigit = new Map(g.rs.map((r) => [r.digits, r]));
+  s.addEventListener("pointerdown", (ev) => {
+    if (ev.button !== 0) return;
+    start = chartDigit(s, ev, g);
+    s.setPointerCapture(ev.pointerId);
+  });
+  s.addEventListener("pointermove", (ev) => {
+    const d = chartDigit(s, ev, g), nd = Math.round(d);
+    g.guide.setAttribute("x1", g.X(nd)); g.guide.setAttribute("x2", g.X(nd)); g.guide.setAttribute("visibility", "visible");
+    readOut(byDigit.get(nd));
+    if (start !== null) {
+      const a = g.X(Math.min(start, d)), b = g.X(Math.max(start, d));
+      g.sel.setAttribute("x", a); g.sel.setAttribute("width", Math.max(0, b - a)); g.sel.setAttribute("visibility", "visible");
+    }
+  });
+  s.addEventListener("pointerup", (ev) => {
+    if (start === null) return;
+    const d = chartDigit(s, ev, g), a = Math.min(start, d), b = Math.max(start, d);
+    start = null;
+    g.sel.setAttribute("visibility", "hidden");
+    if (b - a >= 1) setZoom(Math.floor(a), Math.ceil(b));
+  });
+  s.addEventListener("pointerleave", () => { if (start === null) g.guide.setAttribute("visibility", "hidden"); });
+  s.addEventListener("dblclick", () => setZoom(null));
+  s.addEventListener("wheel", (ev) => {
+    if (!ev.ctrlKey) return;            // a plain wheel scrolls the page; Ctrl + wheel (or a trackpad pinch) zooms
+    ev.preventDefault();
+    const d = chartDigit(s, ev, g), f = ev.deltaY < 0 ? 0.8 : 1.25;
+    setZoom(d - (d - g.xmin) * f, d + (g.xmax - d) * f);
+  }, { passive: false });
+}
+function panZoom(dir) {
+  const [a, b] = zoom || fullRange(rows), w = b - a, [fa, fb] = fullRange(rows);
+  let x0 = a + dir * w * 0.5;
+  x0 = Math.max(fa, Math.min(x0, fb - w));
+  setZoom(x0, x0 + w);
+}
+function zoomOut() {
+  const [a, b] = zoom || fullRange(rows), m = (a + b) / 2, w = (b - a) * 2;
+  setZoom(m - w / 2, m + w / 2);
 }
 function renderTable() {
   const only = $("onlypub").checked;
@@ -495,6 +622,16 @@ $("a").addEventListener("keydown", (e) => { if (e.key === "Enter") check(); });
 for (const b of document.querySelectorAll("button.ex")) b.addEventListener("click", () => { $("a").value = b.dataset.a; check(); });
 $("refreshres").addEventListener("click", loadResults);
 $("onlypub").addEventListener("change", renderTable);
+$("zapply").addEventListener("click", () => {
+  const a = Number($("zx0").value), b = Number($("zx1").value);
+  if (isFinite(a) && isFinite(b) && a !== b) setZoom(Math.min(a, b), Math.max(a, b));
+});
+for (const id of ["zx0", "zx1"]) $(id).addEventListener("keydown", (ev) => { if (ev.key === "Enter") $("zapply").click(); });
+$("zleft").addEventListener("click", () => panZoom(-1));
+$("zright").addEventListener("click", () => panZoom(1));
+$("zout").addEventListener("click", zoomOut);
+$("zall").addEventListener("click", () => setZoom(null));
+$("showmodel").addEventListener("change", () => drawChart(rows));
 $("sver").addEventListener("change", () => buildForm(true));
 $("defbtn").addEventListener("click", () => buildForm(true));
 $("startbtn").addEventListener("click", startSearch);

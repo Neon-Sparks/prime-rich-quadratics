@@ -71,11 +71,12 @@ def winners():
 def published():
     pub = {}
     for line in open(os.path.join(RES, "round58_published.md"), encoding="utf-8"):
-        m = re.match(r"\|\s*(\d+)\s*\|\s*(\d\.\d+)\s*\|\s*(\d*)\s*\|\s*([^|]*)\|", line)
+        m = re.match(r"\|\s*(\d+)\s*\|\s*(\d\.\d+)\s*\|\s*([^|]*)\|\s*([^|]*)\|", line)   # A may be "(prime D)"
         if m:
             D = int(m.group(1))
+            a = m.group(3).strip()
             if D not in pub or float(m.group(2)) > pub[D]["C"]:
-                pub[D] = {"C": float(m.group(2)), "A": m.group(3) or None, "source": m.group(4).strip()}
+                pub[D] = {"C": float(m.group(2)), "A": a if a.isdigit() else None, "source": m.group(4).strip()}
     return pub
 
 
