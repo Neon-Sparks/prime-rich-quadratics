@@ -77,6 +77,10 @@ settings. The same seed and settings search the same numbers.
 
 ### Running it
 
+**Quick start on Windows:** double-click `start_panel.bat`. It checks for Python and the packages, offers to install
+what is missing, and opens the control panel in your browser. Step-by-step instructions, requirements and
+troubleshooting: [`GETTING_STARTED.md`](GETTING_STARTED.md).
+
 Tested with Python 3.13 and CuPy 14. Needs an NVIDIA graphics card with CUDA, and `pip install numpy cupy-cuda12x matplotlib`
 (plus `cypari` for class numbers). Examples, from this folder:
 
@@ -90,7 +94,7 @@ Searches below 20 digits do not depend on the seed; from 20 digits up a new seed
 
 ### Control panel
 
-`python panel/panel.py` opens a page in your browser to check any formula, browse the results, and run a search
+`start_panel.bat` (or `python panel/panel.py`) opens a page in your browser to check any formula, browse the results, and run a search
 with any version (1 to 3 so far), with a Default button for each version's main-run settings, Run, Abort, and a
 text report of every run. See [`panel/README.md`](panel/README.md).
 

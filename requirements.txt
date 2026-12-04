@@ -1,0 +1,11 @@
+# Needed for everything
+numpy
+matplotlib
+
+# Needed to run searches and self-tests (NVIDIA graphics card). The [ctk] extra brings the CUDA parts CuPy needs;
+# if you already have NVIDIA's CUDA Toolkit 12 installed, plain cupy-cuda12x is enough.
+cupy-cuda12x[ctk]
+
+# Optional
+# cypari    exact C from the class number (software/certify.py, software/certify_best.py)
+# gmpy2     faster prime counts in the panel's reports
