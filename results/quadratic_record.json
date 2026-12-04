@@ -676,6 +676,17 @@
     "sweep_shortlist": 100000
    },
    "D": "-59157810213047947",
+   "certified": {
+    "h": 12116860,
+    "class_group": [
+     12116860
+    ],
+    "C_exact": 5.2515054,
+    "method": "class number by PARI quadclassunit, checked by qfbclassno (Shanks)",
+    "assumption": "GRH (PARI's quadclassunit)",
+    "seconds": 0.1,
+    "date": "2026-12-04"
+   },
    "verified": {
     "C_low": 5.249298,
     "C_high": 5.253743,
@@ -882,6 +893,17 @@
     "seed": 819237001
    },
    "D": "-126460233461260827643",
+   "certified": {
+    "h": 549482710,
+    "class_group": [
+     549482710
+    ],
+    "C_exact": 5.35498,
+    "method": "class number by PARI quadclassunit, checked by qfbclassno (Shanks)",
+    "assumption": "GRH (PARI's quadclassunit)",
+    "seconds": 0.3,
+    "date": "2026-12-04"
+   },
    "verified": {
     "C_low": 5.352263,
     "C_high": 5.357623,
@@ -1052,6 +1074,18 @@
     "sweep_shortlist": 100000
    },
    "D": "-792577975439093088667",
+   "certified": {
+    "h": 1367655620,
+    "class_group": [
+     683827810,
+     2
+    ],
+    "C_exact": 5.3857407,
+    "method": "class number by PARI quadclassunit, checked by qfbclassno (Shanks)",
+    "assumption": "GRH (PARI's quadclassunit)",
+    "seconds": 0.3,
+    "date": "2026-12-04"
+   },
    "verified": {
     "C_low": 5.382986,
     "C_high": 5.388575,
@@ -1192,6 +1226,17 @@
     "sweep_shortlist": 100000
    },
    "D": "-17220770432933809170067",
+   "certified": {
+    "h": 6387385437,
+    "class_group": [
+     6387385437
+    ],
+    "C_exact": 5.3753892,
+    "method": "class number by PARI quadclassunit",
+    "assumption": "GRH (PARI's quadclassunit)",
+    "seconds": 0.9,
+    "date": "2026-12-04"
+   },
    "verified": {
     "C_low": 5.372346,
     "C_high": 5.378258,
@@ -1347,6 +1392,17 @@
     "seed": 779808561
    },
    "D": "-191312199221700156435907",
+   "certified": {
+    "h": 21252574962,
+    "class_group": [
+     21252574962
+    ],
+    "C_exact": 5.3856165,
+    "method": "class number by PARI quadclassunit",
+    "assumption": "GRH (PARI's quadclassunit)",
+    "seconds": 1.7,
+    "date": "2026-12-04"
+   },
    "verified": {
     "C_low": 5.382488,
     "C_high": 5.388672,
@@ -1767,6 +1823,17 @@
     "sweep_shortlist": 100000
    },
    "D": "-261235939169836333542492907",
+   "certified": {
+    "h": 780250073368,
+    "class_group": [
+     780250073368
+    ],
+    "C_exact": 5.4198229,
+    "method": "class number by PARI quadclassunit",
+    "assumption": "GRH (PARI's quadclassunit)",
+    "seconds": 3.8,
+    "date": "2026-12-04"
+   },
    "verified": {
     "C_low": 5.41643,
     "C_high": 5.423441,
@@ -1900,6 +1967,18 @@
     "seed": 819237001
    },
    "D": "-1420297782224793292529940883",
+   "certified": {
+    "h": 1804780877700,
+    "class_group": [
+     902390438850,
+     2
+    ],
+    "C_exact": 5.4641254,
+    "method": "class number by PARI quadclassunit",
+    "assumption": "GRH (PARI's quadclassunit)",
+    "seconds": 6.8,
+    "date": "2026-12-04"
+   },
    "verified": {
     "C_low": 5.460476,
     "C_high": 5.467731,
@@ -2040,6 +2119,17 @@
     "seed": 819237001
    },
    "D": "-6976328974161522102160967707",
+   "certified": {
+    "h": 3956639112277,
+    "class_group": [
+     3956639112277
+    ],
+    "C_exact": 5.5240118,
+    "method": "class number by PARI quadclassunit",
+    "assumption": "GRH (PARI's quadclassunit)",
+    "seconds": 7.1,
+    "date": "2026-12-04"
+   },
    "verified": {
     "C_low": 5.520266,
     "C_high": 5.527777,
@@ -2458,6 +2548,19 @@
     "seed": 779808561
    },
    "D": "-16006883692651257152262661459147",
+   "certified": {
+    "h": 188952779911928,
+    "class_group": [
+     47238194977982,
+     2,
+     2
+    ],
+    "C_exact": 5.5409918,
+    "method": "class number by PARI quadclassunit",
+    "assumption": "GRH (PARI's quadclassunit)",
+    "seconds": 21.4,
+    "date": "2026-12-04"
+   },
    "verified": {
     "C_low": 5.536722,
     "C_high": 5.54512,
@@ -2602,6 +2705,20 @@
     "seed": 779808561
    },
    "D": "-78845591651163653531657864051323",
+   "certified": {
+    "h": 420292634500880,
+    "class_group": [
+     52536579312610,
+     2,
+     2,
+     2
+    ],
+    "C_exact": 5.5280771,
+    "method": "class number by PARI quadclassunit",
+    "assumption": "GRH (PARI's quadclassunit)",
+    "seconds": 32.8,
+    "date": "2026-12-04"
+   },
    "verified": {
     "C_low": 5.523826,
     "C_high": 5.532382,
@@ -2745,6 +2862,18 @@
     "seed": 779808561
    },
    "D": "-3348546485163007087268399958633187",
+   "certified": {
+    "h": 2700238180180408,
+    "class_group": [
+     1350119090090204,
+     2
+    ],
+    "C_exact": 5.6082779,
+    "method": "class number by PARI quadclassunit",
+    "assumption": "GRH (PARI's quadclassunit)",
+    "seconds": 55.5,
+    "date": "2026-12-04"
+   },
    "verified": {
     "C_low": 5.603756,
     "C_high": 5.61286,
@@ -3023,6 +3152,19 @@
     "seed": 779808561
    },
    "D": "-127662898489816335967057357387035523",
+   "certified": {
+    "h": 16562907209992224,
+    "class_group": [
+     4140726802498056,
+     2,
+     2
+    ],
+    "C_exact": 5.6456448,
+    "method": "class number by PARI quadclassunit",
+    "assumption": "GRH (PARI's quadclassunit)",
+    "seconds": 62.5,
+    "date": "2026-12-04"
+   },
    "verified": {
     "C_low": 5.640848,
     "C_high": 5.650427,
@@ -3168,6 +3310,19 @@
     "seed": 779808561
    },
    "D": "-814487630737730787576800341739706307",
+   "certified": {
+    "h": 42263887648508184,
+    "class_group": [
+     10565971912127046,
+     2,
+     2
+    ],
+    "C_exact": 5.5882031,
+    "method": "class number by PARI quadclassunit",
+    "assumption": "GRH (PARI's quadclassunit)",
+    "seconds": 76.4,
+    "date": "2026-12-04"
+   },
    "verified": {
     "C_low": 5.583384,
     "C_high": 5.593073,

@@ -22,7 +22,7 @@ every time the record is updated.
 | 14 | **5.0475780** | 4.9711959 | +0.0764 | version 1, main run | Fung & Williams 1990; Jacobson 1995 |
 | 15 | **5.1428904** | 5.0978921 | +0.0450 | version 1, main run | Fung & Williams 1990; Jacobson 1995 |
 | 16 | **5.2241725** | 4.9753684 | +0.2488 | version 1, main run | Jacobson 1995; Jacobson & Williams 2003 |
-| 17 | **5.2517** | 5.0766794 | +0.1750 | version 4, seed 50671445 | Jacobson 1995; Jacobson & Williams 2003 |
+| 17 | **5.2515054** | 5.0766794 | +0.1748 | version 4, seed 50671445 | Jacobson 1995; Jacobson & Williams 2003 |
 | 18 | 5.2765336 | 5.2765336 (the same A) | 0 | version 1, main run | Jacobson 1995; Jacobson & Williams 2003 |
 | 19 | **5.4415815** | 5.3670819 | +0.0745 | version 2, rerun target | Jacobson 1995; Jacobson & Williams 2003 |
 | 29 | **5.5306419** | 5.07451231 | +0.4561 | version 1, main run | Jacobson & Williams 2003 |
