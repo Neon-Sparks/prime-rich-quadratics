@@ -11,3 +11,4 @@ From here on each run writes its own line:
 2026-12-04 06:23:02  version 3  run seed152877702  sizes 20-150  seed 152877702 (sizes of 20 digits and more use seeds 152877702, 152877702+1, ... in turn)  minutes=3.0, soft_last=4, shortlist=50000, to_1e7=2000, to_1e8=200, mask_to_sweep=None, keep_top=300
 2026-12-04 06:30  run seed152877702: sizes changed to 20-75 by the user before any size finished
 2026-12-04 07:51:35  version 3  run seed152877702  sizes 20-150  seed 152877702 (sizes of 20 digits and more use seeds 152877702, 152877702+1, ... in turn)  minutes=3.0, soft_last=4, shortlist=50000, to_1e7=2000, to_1e8=200, mask_to_sweep=None, keep_top=300
+2026-12-04 08:45  note on the 07:51 line: not a new run. Run seed152877702 stopped at 48 digits (a file clash while saving) and was resumed with the same starting seed and settings; it searches 20 to 75 digits (the command still says 20-150, a separate watcher stops it after 75, as the user asked at the start).

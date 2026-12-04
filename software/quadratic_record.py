@@ -120,11 +120,11 @@ def write(rec):
         os.replace(OUT_J + ".tmp", OUT_J)
     L = ["# Record: best C for n^2 + n + A at each number of digits of A",
          "",
-         "Built by `software/quadratic_record.py` from every run (all versions, seeds and reruns). C is the sum over primes",
+         "Built by `quadratic_record.py` from every run (all versions, seeds and reruns). C is the sum over primes",
          "up to 10^8 unless certified. Certified = exact C from the class number h of D = 1 - 4A (PARI `quadclassunit`,",
          "which assumes GRH; the same kind of assumption as the published values). Euler's 41 = 3.3197732.",
          "Verified range: C proven to lie in it, assuming the Riemann hypothesis for the one L-function of D (reported",
-         "proven, 20 Nov 2026); from `software/verify_best.py`, seconds per formula on the card.",
+         "proven, 20 Nov 2026); from `verify_best.py`, seconds per formula on the card.",
          "Seed: for sizes of 20 digits and more, the seed of the progression that found A (same seed, same search).",
          "",
          "\"New high\" marks a size whose C is above every smaller size in this table.",
@@ -150,6 +150,22 @@ def write(rec):
     L += ["", "Every other run's winner at each size is kept in `results/quadratic_record.json` (\"others\")."]
     with open(OUT_M, "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
+    write_tsv(rec)
+
+
+def write_tsv(rec):
+    """The same best-at-each-size table as tab-separated values (for spreadsheets), written with the record."""
+    out = ["digits\tC\tC_exact_from_class_number\tverified_low\tverified_high\tA\tseed\tfound_by"]
+    for D, r in rec.items():
+        b = r["best"]
+        if not b:
+            continue
+        c, v = b.get("certified") or {}, b.get("verified") or {}
+        out.append("\t".join(str(x) for x in (D, f"{b['C_1e8']:.7f}", c.get("C_exact", ""), v.get("C_low", ""),
+                                                v.get("C_high", ""), b["A"], "" if b["seed"] is None else b["seed"],
+                                                b["found_by"])))
+    with open(os.path.join(RES, "quadratic_best_by_digits.tsv"), "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
 
 
 if __name__ == "__main__":

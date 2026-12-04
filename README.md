@@ -11,8 +11,9 @@ NVIDIA graphics card, and keeps every result with the seed that found it, so any
 
 The full table is [`results/quadratic_record.md`](results/quadratic_record.md): the best A at each size from 2 to
 150 digits (and 181 to 183), its C, the seed and program version that found it, a proven range for C, and, where
-computed, the exact C from the class number. A plain copy is in
-[`results/quadratic_best_by_digits.tsv`](results/quadratic_best_by_digits.tsv).
+computed, the exact C from the class number. The same table as tab-separated values, for spreadsheets, is
+[`results/quadratic_best_by_digits.tsv`](results/quadratic_best_by_digits.tsv); both are written by the same program
+every time the record is updated.
 
 | digits of A | our best C | published best C (A > 0) | source of the published value |
 |---|---|---|---|
@@ -36,7 +37,8 @@ The 19-digit formula:
     n² + n + 7973353767905339111      class number h = 271,570,852     C = 5.4415815
 
 gives 25,273 primes for n below 100,000 (each proven: every value is below 2⁶⁴, where the test used is proven
-exact), against about 2,300 for random numbers of the same size.
+exact), against about 2,300 for random numbers of the same size and 25,006 predicted by its C
+([`results/quadratic_19digit_count.json`](results/quadratic_19digit_count.json), from `software/count_19digit.py`).
 
 What these results are not:
 - **Not complete searches above 12 digits.** From 2 to 12 digits every odd A was tried, and the results agree with
@@ -47,7 +49,7 @@ What these results are not:
 
 ## How sure are the values?
 
-- **Proven range (every size).** [`software/verify_best.py`](software/verify_best.py) proves that C lies in a
+- **Proven range (every size; a new best formula is verified each time the record is updated).** [`software/verify_best.py`](software/verify_best.py) proves that C lies in a
   narrow range, using all primes below 10⁹ and the bound of te Riele and Williams (2003, formula 3-2), a form of
   Bach's. It assumes the Riemann hypothesis for the one L-function of the formula, the kind of statement reported
   proven (checked in Lean) on 20 November 2026; that proof has no journal account yet. Seconds per formula. Widths:
