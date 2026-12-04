@@ -1,7 +1,7 @@
 """Rounds 58 and 59: every method's best C for n^2 + n + A at each number of digits of A, in one picture.
 
 Top: version 1 (round 58), version 2 (round 59, when run), targeted reruns, our earlier longer searches,
-published values, and the band where a random search of the same size would be expected to end (10% to 90%).
+and published values.
 Bottom: version 2 minus version 1 at each size (only sizes both have run).
 
   python software/fig_quadratic_methods.py      -> paper/figures/fig_quadratic_methods.png
@@ -40,7 +40,6 @@ for tag, recs in d2.get("reruns", {}).items():
     for k, r in recs.items():
         if best(r):
             reruns[int(k)] = max(reruns.get(int(k), 0), best(r))
-ceil = {int(k): v for k, v in load("quadratic_ceiling.json").get("sizes", {}).items()}
 earlier = [(19, 5.44160), (69, 5.84198), (182, 6.29257)]      # our longer searches of rounds 2 and 3
 
 pub = []                                                       # published positive-A values (results/round58_published.md)
@@ -57,10 +56,7 @@ fig, axes = plt.subplots(2 if has_diff else 1, 1, figsize=(10.5, 7.6 if has_diff
                          gridspec_kw={"height_ratios": [3, 1.2]} if has_diff else None)
 ax = axes[0] if has_diff else axes
 
-Ds = sorted(ceil)
-ax.fill_between(Ds, [ceil[D]["p10"] for D in Ds], [ceil[D]["p90"] for D in Ds], color=CB, alpha=0.45, lw=0, zorder=0,
-                label="where a search of every A of that size would be expected to end (10% to 90%)")
-xs = sorted(v1)
+xs = sorted(v1)                  # the ceiling-model band was taken out on 4 Dec 2026 (user: the results do not follow it)
 ax.plot(xs, [v1[D] for D in xs], color=C1, lw=1.2, marker="o", ms=2.6, zorder=2, label="version 1 (round 58, 2 minutes a size)")
 if v2:
     xs = sorted(v2)
@@ -99,8 +95,7 @@ for a in (axes if has_diff else [axes]):
 (axes[-1] if has_diff else axes).set_xlabel("number of digits of A", color=INK)
 (axes[-1] if has_diff else axes).set_xlim(0, max(list(v1) + list(v2) + [150]) + 3)
 fig.text(0.01, 0.005, "C is the product over primes below 10^8. Only 2 to 12 digits are complete searches; above that it is "
-         "the best found in the time given.\nThe band is a model (random independent residues) that matches the complete "
-         "searches at 5 to 12 digits. Published values above 19 digits were computed assuming ERH.",
+         "the best found in the time given.\nPublished values above 19 digits were computed assuming ERH.",
          fontsize=7.5, color=MUTED)
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 out = os.path.join(ROOT, "paper", "figures", "fig_quadratic_methods.png")

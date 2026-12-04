@@ -4,6 +4,8 @@ budget (software/gpu_quadratics_budget.py): a candidate may miss any filter prim
 BUDGET (a fraction of C; 0.01 = 1%). Everything else is as version 3 (shortlist, funnel, ranks, seeds, ledger).
 
   python software/quadratic_digits_v4.py run D1 D2 [MINUTES] [--budget B] [--shortlist N] [--seed S|new] [--tag T]
+        [--sweep-budget B | 13:B13,14:B14,...] [--sweep-shortlist N]   (13 to 19 digits only; round 62 doubled the
+        sweep with these: per-size budgets that let twice as many A through the filter, and a shortlist of 100,000)
   python software/quadratic_digits_v4.py compare SEED D ...   test 70J: version 3 and version 4 at two budgets, same seed
 Results: results/quadratic_digits_v4.json ("runs"/TAG; a new seed goes to runs/seedS)
 """
@@ -102,9 +104,12 @@ def run_size(D, d, store, st, quiet=False):
         rec = {"method": "every odd A of this size", "candidates_scored": total, "card_seconds": round(secs, 1),
                "complete": True}
     elif D <= 19:
-        s = build_sweep(D, mask_to=st["mask_to_sweep"], budget=st["budget"])
-        kept = run_search(s, D, keep_top=st["shortlist"], progress=False, cap=1 << 26)
-        cands = v1.digits_filter(s, kept, D, limit=st["shortlist"])
+        sb = st.get("sweep_budget") or {}
+        bud = sb.get(str(D), st["budget"]) if isinstance(sb, dict) else sb
+        short = st.get("sweep_shortlist") or st["shortlist"]
+        s = build_sweep(D, mask_to=st["mask_to_sweep"], budget=bud)
+        kept = run_search(s, D, keep_top=short, progress=False, cap=1 << 26)
+        cands = v1.digits_filter(s, kept, D, limit=short)
         best = fin(s, cands)
         rec = {"method": "sweep", "config": s.cfg, "pairings_total": s.pairings, "pairings_done": s.done_pairs,
                "complete": s.complete, "survivors": s.survivors, "with_D_digits_refined": len(cands),
@@ -209,6 +214,9 @@ def main():
     ap.add_argument("--to-1e8", type=int, default=DEFAULTS["to_1e8"])
     ap.add_argument("--mask-to", type=int, default=None)
     ap.add_argument("--keep-top", type=int, default=DEFAULTS["keep_top"])
+    ap.add_argument("--sweep-budget", default=None,
+                    help="budget for the sweeps at 13 to 19 digits: one number, or per size as 13:0.026,14:0.026,...")
+    ap.add_argument("--sweep-shortlist", type=int, default=None, help="shortlist for the sweeps (default --shortlist)")
     ap.add_argument("--seed", default="new")
     ap.add_argument("--tag", default=None)
     q = ap.parse_args()
@@ -222,6 +230,12 @@ def main():
     seed = v3.new_seed() if q.seed == "new" else int(q.seed)
     st = dict(minutes=n[2] if len(n) > 2 else DEFAULTS["minutes"], budget=q.budget, shortlist=q.shortlist,
               to_1e7=q.to_1e7, to_1e8=q.to_1e8, mask_to_sweep=q.mask_to, keep_top=q.keep_top, seed=seed)
+    if q.sweep_budget:
+        sbs = q.sweep_budget
+        st["sweep_budget"] = (dict((k, float(v)) for k, v in (x.split(":") for x in sbs.split(","))) if ":" in sbs
+                              else float(sbs))
+    if q.sweep_shortlist:
+        st["sweep_shortlist"] = q.sweep_shortlist
     run(int(n[0]), int(n[1]), st, q.tag or f"seed{seed}")
 
 
