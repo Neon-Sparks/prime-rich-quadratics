@@ -1,0 +1,352 @@
+{
+  "A_max": 10000000000,
+  "candidates_scanned": 28207079,
+  "survivors": 6390141,
+  "n_check": 100000,
+  "table": [
+    {
+      "A": 5384581877,
+      "kind": "found",
+      "score": 9.324249864064221,
+      "primes": 40598,
+      "richness": 9.267750831487488,
+      "first_run": 0
+    },
+    {
+      "A": 3860549081,
+      "kind": "found",
+      "score": 9.200505630953959,
+      "primes": 40654,
+      "richness": 9.190320480486415,
+      "first_run": 0
+    },
+    {
+      "A": 6152302421,
+      "kind": "found",
+      "score": 9.191930334307486,
+      "primes": 39959,
+      "richness": 9.159433755887804,
+      "first_run": 1
+    },
+    {
+      "A": 4123735151,
+      "kind": "found",
+      "score": 9.180286303602692,
+      "primes": 40297,
+      "richness": 9.12675031033384,
+      "first_run": 0
+    },
+    {
+      "A": 1655941871,
+      "kind": "found",
+      "score": 9.148296587761426,
+      "primes": 41187,
+      "richness": 9.112793492779227,
+      "first_run": 0
+    },
+    {
+      "A": 2216047511,
+      "kind": "found",
+      "score": 9.139999796517593,
+      "primes": 40871,
+      "richness": 9.104994568500524,
+      "first_run": 0
+    },
+    {
+      "A": 3594642341,
+      "kind": "found",
+      "score": 9.138724017805659,
+      "primes": 40361,
+      "richness": 9.105846902629828,
+      "first_run": 0
+    },
+    {
+      "A": 9510142841,
+      "kind": "found",
+      "score": 9.089100292008224,
+      "primes": 39173,
+      "richness": 9.107091851436815,
+      "first_run": 0
+    },
+    {
+      "A": 4471345091,
+      "kind": "found",
+      "score": 9.08789235290368,
+      "primes": 39871,
+      "richness": 9.051467175859749,
+      "first_run": 0
+    },
+    {
+      "A": 2456949347,
+      "kind": "found",
+      "score": 9.08441413041521,
+      "primes": 40463,
+      "richness": 9.037246897832095,
+      "first_run": 1
+    },
+    {
+      "A": 1616420411,
+      "kind": "found",
+      "score": 9.073081338870209,
+      "primes": 40924,
+      "richness": 9.0497007599417,
+      "first_run": 0
+    },
+    {
+      "A": 2816208611,
+      "kind": "found",
+      "score": 9.053579364309128,
+      "primes": 40249,
+      "richness": 9.0210008697112,
+      "first_run": 0
+    },
+    {
+      "A": 854032997,
+      "kind": "found",
+      "score": 9.048326222544807,
+      "primes": 41320,
+      "richness": 9.020012327372907,
+      "first_run": 0
+    },
+    {
+      "A": 1950212051,
+      "kind": "found",
+      "score": 9.038705407423457,
+      "primes": 40463,
+      "richness": 8.986436583357591,
+      "first_run": 0
+    },
+    {
+      "A": 2787852161,
+      "kind": "found",
+      "score": 9.02398507896984,
+      "primes": 40118,
+      "richness": 8.989264647959375,
+      "first_run": 1
+    },
+    {
+      "A": 3708752471,
+      "kind": "found",
+      "score": 9.020168215800084,
+      "primes": 39867,
+      "richness": 9.002241937043449,
+      "first_run": 0
+    },
+    {
+      "A": 8962106171,
+      "kind": "found",
+      "score": 9.014523931616749,
+      "primes": 38571,
+      "richness": 8.949344753201595,
+      "first_run": 2
+    },
+    {
+      "A": 2562433331,
+      "kind": "found",
+      "score": 9.013656365113475,
+      "primes": 40261,
+      "richness": 9.001717668020607,
+      "first_run": 3
+    },
+    {
+      "A": 2428184657,
+      "kind": "found",
+      "score": 9.0061112751496,
+      "primes": 40129,
+      "richness": 8.959993821749974,
+      "first_run": 0
+    },
+    {
+      "A": 5289977501,
+      "kind": "found",
+      "score": 8.991294545920981,
+      "primes": 39429,
+      "richness": 8.996047525049693,
+      "first_run": 0
+    },
+    {
+      "A": 41,
+      "kind": "Euler",
+      "score": 6.64514049078137,
+      "primes": 31985,
+      "richness": 6.6440151258964795,
+      "first_run": 40
+    },
+    {
+      "A": 9808223637,
+      "kind": "random",
+      "score": 1.6934721087516749,
+      "primes": 7290,
+      "richness": 1.6965705201236045,
+      "first_run": 0
+    },
+    {
+      "A": 8308195321,
+      "kind": "random",
+      "score": 2.7603859124039944,
+      "primes": 11800,
+      "richness": 2.7310062901307663,
+      "first_run": 0
+    },
+    {
+      "A": 1278960553,
+      "kind": "random",
+      "score": 1.463889639858836,
+      "primes": 6638,
+      "richness": 1.4604984542237545,
+      "first_run": 0
+    },
+    {
+      "A": 1659234437,
+      "kind": "random",
+      "score": 2.9734467556373017,
+      "primes": 13404,
+      "richness": 2.9658228525725505,
+      "first_run": 0
+    },
+    {
+      "A": 9170534301,
+      "kind": "random",
+      "score": 0.8668526034873802,
+      "primes": 3688,
+      "richness": 0.8563561900668841,
+      "first_run": 0
+    },
+    {
+      "A": 7978351883,
+      "kind": "random",
+      "score": 1.999785926870418,
+      "primes": 8652,
+      "richness": 1.9997695200017882,
+      "first_run": 0
+    },
+    {
+      "A": 1972080207,
+      "kind": "random",
+      "score": 1.2333512274051737,
+      "primes": 5614,
+      "richness": 1.2471434195757893,
+      "first_run": 0
+    },
+    {
+      "A": 7615967763,
+      "kind": "random",
+      "score": 0.5898184076275116,
+      "primes": 2537,
+      "richness": 0.5854991160824001,
+      "first_run": 0
+    },
+    {
+      "A": 7109597417,
+      "kind": "random",
+      "score": 3.9689598581482115,
+      "primes": 17209,
+      "richness": 3.962757659659045,
+      "first_run": 0
+    },
+    {
+      "A": 7228863201,
+      "kind": "random",
+      "score": 1.0709470195754656,
+      "primes": 4623,
+      "richness": 1.065118162253653,
+      "first_run": 0
+    },
+    {
+      "A": 830701655,
+      "kind": "random",
+      "score": 2.2752020153514874,
+      "primes": 10416,
+      "richness": 2.2726348898125237,
+      "first_run": 0
+    },
+    {
+      "A": 6717887259,
+      "kind": "random",
+      "score": 1.2455827777734496,
+      "primes": 5380,
+      "richness": 1.2366275010080972,
+      "first_run": 0
+    },
+    {
+      "A": 2164592481,
+      "kind": "random",
+      "score": 1.419758529939359,
+      "primes": 6433,
+      "richness": 1.4322831882648437,
+      "first_run": 0
+    },
+    {
+      "A": 7913385745,
+      "kind": "random",
+      "score": 2.3892220793665087,
+      "primes": 10504,
+      "richness": 2.4271806632520434,
+      "first_run": 0
+    },
+    {
+      "A": 5035043741,
+      "kind": "random",
+      "score": 3.002013870661101,
+      "primes": 13055,
+      "richness": 2.974171902259695,
+      "first_run": 0
+    },
+    {
+      "A": 4390740593,
+      "kind": "random",
+      "score": 2.658970909066638,
+      "primes": 11778,
+      "richness": 2.6724086737224653,
+      "first_run": 0
+    },
+    {
+      "A": 4729012833,
+      "kind": "random",
+      "score": 1.291131260216973,
+      "primes": 5632,
+      "richness": 1.2806791352060736,
+      "first_run": 0
+    },
+    {
+      "A": 8826433969,
+      "kind": "random",
+      "score": 3.682883488407866,
+      "primes": 15788,
+      "richness": 3.661314452242341,
+      "first_run": 1
+    },
+    {
+      "A": 6277483625,
+      "kind": "random",
+      "score": 2.0288482727510453,
+      "primes": 8861,
+      "richness": 2.0324058890972125,
+      "first_run": 0
+    },
+    {
+      "A": 7420841231,
+      "kind": "random",
+      "score": 4.243488613187225,
+      "primes": 18385,
+      "richness": 4.2394004957288125,
+      "first_run": 1
+    }
+  ],
+  "2A": {
+    "spearman": 0.9939024390243905,
+    "pass": true
+  },
+  "2B": {
+    "best_A": 5384581877,
+    "best_richness": 9.267750831487488,
+    "euler_richness": 6.6440151258964795,
+    "pass": true
+  },
+  "2C": {
+    "best_published_scale_C": 4.6621249320321105,
+    "euler_published_scale_C": 3.322570245390685,
+    "pass": false
+  },
+  "seconds": 35.80374339999992
+}

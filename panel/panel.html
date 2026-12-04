@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime-rich quadratics</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1e242b; --muted: #59636e; --line: #d8d4cb;
+    --accent: #2b5f8e; --accent-ink: #ffffff; --accent-soft: #e6eef6;
+    --ok: #2d6a3e; --ok-soft: #e5f1e8; --bad: #9a2f2f; --bad-soft: #f7e6e4; --warn: #7d5300; --warn-soft: #f8efd9;
+    --v1: #2b5f8e; --v2: #b0632a; --v3: #6b5a8e; --pub: #4f7a3a; --band: #e3dfd5; --mid: #8a8478;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 16px; }
+  header h1 { font-size: 1.6rem; margin: 8px 0 2px; }
+  header p { margin: 0 0 8px; color: var(--muted); }
+  nav a { color: var(--accent); margin-right: 14px; font-weight: 600; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin: 14px 0; }
+  h2 { font-size: 1.25rem; margin: 0 0 10px; }
+  h3 { font-size: 1.05rem; margin: 18px 0 8px; }
+  label { font-weight: 600; }
+  input[type=text], input[type=number], select { font: inherit; padding: 6px 8px; border: 1px solid #b9b4a9; border-radius: 6px; background: #fff; color: var(--ink); max-width: 100%; }
+  input:focus, select:focus, button:focus, summary:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #a { width: 100%; font: 15px ui-monospace, Consolas, monospace; }
+  button { font: inherit; padding: 7px 16px; border-radius: 6px; border: 1px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  button.stop { border-color: var(--bad); color: var(--bad); font-weight: 600; }
+  button.small { padding: 1px 8px; font-size: .8rem; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .muted { color: var(--muted); }
+  .small { font-size: .9rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 16px; margin: 10px 0; }
+  .form label { display: block; font-size: .95rem; }
+  .form p { margin: 2px 0 4px; font-size: .85rem; color: var(--muted); }
+  .form input, .form select { width: 100%; }
+  #sform > div { display: flex; flex-direction: column; }
+  #sform > div input { margin-top: auto; }
+  pre { background: #f1efe9; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-x: auto; font: 13px/1.45 ui-monospace, Consolas, "Courier New", monospace; white-space: pre-wrap; word-break: break-word; margin: 6px 0; }
+  .msg { padding: 8px 12px; border-radius: 6px; margin: 8px 0; }
+  .msg.bad { background: var(--bad-soft); color: var(--bad); }
+  .msg.ok { background: var(--ok-soft); color: var(--ok); }
+  .msg.warn { background: var(--warn-soft); color: var(--warn); }
+  .msg:empty { display: none; }
+  .answer { background: var(--accent-soft); border-radius: 6px; padding: 10px 14px; margin: 10px 0; }
+  .answer .big { font-size: 1.5rem; font-weight: 700; }
+  .answer dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 6px 0 0; }
+  .answer dt { color: var(--muted); }
+  .answer dd { margin: 0; word-break: break-all; }
+  details > summary { cursor: pointer; font-weight: 600; margin: 6px 0; }
+  .pill { display: inline-block; padding: 1px 10px; border-radius: 12px; font-size: .85rem; font-weight: 600; background: #eceae4; color: var(--muted); }
+  .pill.running { background: var(--accent-soft); color: var(--accent); }
+  .pill.finished { background: var(--ok-soft); color: var(--ok); }
+  .pill.stopped { background: var(--warn-soft); color: var(--warn); }
+  .pill.failed { background: var(--bad-soft); color: var(--bad); }
+  code { font: 13px ui-monospace, Consolas, monospace; background: #f1efe9; padding: 1px 4px; border-radius: 4px; word-break: break-all; }
+  .tablewrap { max-height: 560px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+  th, td { padding: 4px 8px; border-bottom: 1px solid #ebe8e1; text-align: left; vertical-align: top; }
+  th { position: sticky; top: 0; background: #f1efe9; z-index: 1; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .anum { font: 12px ui-monospace, Consolas, monospace; word-break: break-all; display: block; max-width: 260px; }
+  .above { color: var(--ok); font-weight: 600; }
+  .below { color: var(--muted); }
+  .poor { color: var(--bad); font-weight: 600; }
+  .chart { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: .85rem; margin: 4px 0 8px; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .wrap { padding: 8px; } section { padding: 12px; } .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Prime-rich quadratics</h1>
+  <p>Formulas n² + n + A, and how rich they are in primes. This panel runs on this computer only.</p>
+  <nav><a href="#check">Check a formula</a><a href="#results">Results by size</a><a href="#search">Run a search</a><a href="#selftest">Self-tests</a></nav>
+</header>
+
+<section>
+  <h2>What the numbers mean</h2>
+  <p class="small" style="margin:0">Put n = 0, 1, 2, 3, ... into n² + n + A and some of the values are prime. Euler's formula with A = 41 gives a prime for every n from 0 to 39.
+  The <strong>constant C</strong> (the Hardy–Littlewood constant) measures how many primes a formula gives in the long run, compared with other formulas of the same size.
+  On the scale used here Euler's A = 41 has C = 3.32. A higher C means more primes. The constant comes from which small primes the formula
+  "dodges": a formula dodges a prime p when none of its values is ever divisible by p.</p>
+</section>
+
+<section id="check" aria-labelledby="h-check">
+  <h2 id="h-check">Check a formula</h2>
+  <label for="a">A (a whole number; a minus sign in front is allowed)</label>
+  <input id="a" type="text" inputmode="numeric" value="41" autocomplete="off" spellcheck="false">
+  <div class="form">
+    <div><label for="limit">Accuracy of C</label><p>C is a product over primes; more primes, closer value.</p>
+      <select id="limit"><option value="1e6">primes up to 1 million (quick)</option><option value="1e7">primes up to 10 million (a few seconds)</option></select></div>
+    <div><label for="count">Also count the primes</label><p>Counts the primes among n² + n + A for n below this, and compares with what C predicts.</p>
+      <select id="count"><option value="0">no count</option><option value="1000">n below 1,000</option><option value="10000" selected>n below 10,000</option><option value="100000">n below 100,000 (can take a minute)</option></select></div>
+  </div>
+  <div class="row">
+    <button id="checkbtn" class="primary" type="button">Check</button>
+    <button type="button" class="ex" data-a="41">Euler's 41</button>
+    <button type="button" class="ex" data-a="103475563514804804043134778389755166858052043658154740914966895410781">A 69-digit example</button>
+    <span class="muted small">Uses the processor only.</span>
+  </div>
+  <div id="checkmsg" class="msg" role="status"></div>
+  <div id="checkout" aria-live="polite"></div>
+</section>
+
+<section id="results" aria-labelledby="h-results">
+  <h2 id="h-results">Results by size</h2>
+  <p class="small muted" style="margin-top:0">For each number of digits of A: the highest C the software has found (version 1, and versions 2 and 3 where they have run), other runs with different settings,
+  the best value found in published papers, and the range the expected-maximum model gives. C here is over primes up to 100 million.</p>
+  <div class="legend" id="legend">
+    <span style="--c: var(--v1)">Version 1 best</span>
+    <span style="--c: var(--v2)">Version 2 best</span>
+    <span style="--c: var(--v3)">Version 3 best</span>
+    <span style="--c: var(--pub)">Published</span>
+    <span style="--c: var(--band)">Model: 10% to 90% range</span>
+    <span style="--c: var(--mid)">Model: middle</span>
+  </div>
+  <div id="chart" class="muted">Reading the results...</div>
+  <div class="row" style="margin:10px 0 6px">
+    <button id="refreshres" type="button">Read the results again</button>
+    <label style="font-weight:400"><input id="onlypub" type="checkbox"> only sizes with a published value</label>
+    <span id="rescount" class="muted small"></span>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Digits</th><th>Version 1 best C</th><th>A (version 1)</th><th>Version 2 best C</th><th>Version 3 best C</th><th>Other runs</th><th>Published C</th><th>Model (10% / middle / 90%)</th></tr></thead>
+    <tbody id="restable"></tbody>
+  </table></div>
+  <p class="small muted" id="modeltext"></p>
+</section>
+
+<section id="search" aria-labelledby="h-search">
+  <h2 id="h-search">Run a search</h2>
+  <div id="gpu" class="muted small">Looking for the graphics card...</div>
+  <p class="small">Looks for the A with the highest C at each number of digits in a range, on the graphics card, one size after another.
+  After each size the best is checked and counted on the processor and added to the run's report. Everything is saved in the folder
+  <code id="runsdir">panel_runs</code>, apart from the project's own result files.</p>
+  <div class="form" style="grid-template-columns: minmax(200px, 320px) 1fr">
+    <div><label for="sver">Version</label><select id="sver"></select></div>
+    <div><p id="sdesc" class="small" style="color:var(--ink);margin-top:0"></p></div>
+  </div>
+  <div id="sform" class="form"></div>
+  <div class="row">
+    <button id="defbtn" type="button">Default</button>
+    <span class="muted small" id="defnote">Fills in the settings this version's main run used.</span>
+  </div>
+  <div id="splan" class="answer small">...</div>
+  <div class="row" style="margin-top:8px">
+    <button id="startbtn" class="primary" type="button">Run</button>
+    <button id="stopbtn" class="stop" type="button" disabled>Abort</button>
+    <span class="muted small">One run at a time on the graphics card. Abort keeps every size already finished.</span>
+  </div>
+  <div id="startmsg" class="msg" role="status"></div>
+  <h3>This run</h3>
+  <div id="run"><p class="muted">Nothing has run since the panel started.</p></div>
+  <h3>Earlier runs from this panel</h3>
+  <div class="row" style="margin-bottom:6px"><button id="refreshruns" type="button">Refresh the list</button></div>
+  <div id="pruns" class="muted small">...</div>
+  <div id="reportbox" hidden>
+    <h3 id="reporttitle">Report</h3>
+    <pre id="reporttext" style="max-height:520px;overflow:auto"></pre>
+  </div>
+</section>
+
+<section id="selftest" aria-labelledby="h-self">
+  <h2 id="h-self">Self-tests</h2>
+  <p class="small" style="margin-top:0">Each self-test runs small searches on the graphics card and compares them with a plain count on the processor.
+  It ends with PASS or FAIL. The output appears under "This run" above. It counts as the one run at a time.</p>
+  <div class="row" id="selfbtns"></div>
+  <div id="selfmsg" class="msg" role="status"></div>
+</section>
+<p class="muted small">C is a long-run measure: over a short stretch of n the count of primes can be a little above or below what C predicts.</p>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => (n === null || n === undefined) ? "?" : Number(n).toLocaleString("en-US");
+const f5 = (x) => (x === null || x === undefined) ? "" : Number(x).toFixed(5);
+let busy = false, lastJobStatus = null, rows = [];
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k !== null && k !== undefined) e.append(k instanceof Node ? k : String(k));
+  return e;
+}
+function svg(tag, attrs) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  return e;
+}
+function setMsg(id, text, kind) { const m = $(id); m.textContent = text || ""; m.className = "msg " + (kind || ""); }
+async function api(path, body) {
+  const opt = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  try { const r = await fetch(path, opt); return await r.json(); }
+  catch (e) { return { ok: false, error: "The panel's server did not answer. Is its window still open?" }; }
+}
+function duration(s) {
+  if (s === null || s === undefined) return "?";
+  s = Math.max(0, Math.round(s));
+  if (s < 60) return s + " s";
+  if (s < 3600) return Math.floor(s / 60) + " min " + (s % 60) + " s";
+  return Math.floor(s / 3600) + " h " + Math.floor((s % 3600) / 60) + " min";
+}
+function copyBtn(text) {
+  const b = el("button", { class: "small", type: "button", title: "Copy A" }, "copy");
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(text); b.textContent = "copied"; }
+    catch (e) { b.textContent = "select it"; }
+    setTimeout(() => { b.textContent = "copy"; }, 1500);
+  });
+  return b;
+}
+function aCell(a) {
+  if (!a) return "";
+  return el("span", {}, el("span", { class: "anum" }, a), copyBtn(a));
+}
+
+// ---------- check a formula ----------
+async function check() {
+  const A = $("a").value.trim();
+  setMsg("checkmsg", "Working it out...", "");
+  $("checkbtn").disabled = true;
+  $("checkout").replaceChildren();
+  const d = await api("/api/check", { A, limit: $("limit").value, count: $("count").value });
+  $("checkbtn").disabled = false;
+  if (!d.ok) { setMsg("checkmsg", d.error, "bad"); return; }
+  setMsg("checkmsg", "");
+  const dl = el("dl", {});
+  const add = (k, v) => dl.append(el("dt", {}, k), el("dd", {}, v));
+  add("Formula", "n² + n " + (d.negative ? "− " + d.A.replace("-", "") : "+ " + d.A));
+  add("Digits of A", fmt(d.digits) + (d.negative ? " (A is negative)" : ""));
+  if (d.even) {
+    add("Note", "A is even, so every value of n² + n + A is even: at most one of them (the value 2) can be prime. C is 0.");
+  } else {
+    add("First primes not dodged", d.first_primes_not_dodged.length ? d.first_primes_not_dodged.join(", ") + (d.first_primes_not_dodged.length === 6 ? ", ..." : "")
+        : "none below " + fmt(d.limit));
+    add("Compared with Euler's 41", (d.C / 3.3197732).toFixed(3) + " times as rich in primes");
+  }
+  if (d.count_n) {
+    add("Primes among n = 0 to " + fmt(d.count_n - 1), fmt(d.primes_found));
+    add("Expected from C", fmt(Math.round(d.expected_from_C)));
+    add("Random numbers of the same size", "about " + fmt(Math.round(d.random_same_size)) + " primes");
+    if (!d.negative && d.primes_found) add("Primes in a row from n = 0", fmt(d.first_run));
+    add("How primes were tested", d.all_certain ? "Miller–Rabin with 12 bases: certain at this size."
+        : "Miller–Rabin with 12 bases: certain below 3×10²⁴, extremely reliable above (a probable-prime test).");
+  }
+  add("Time", d.seconds_C + " s for C" + (d.count_n ? ", " + d.seconds_count + " s for the count" : ""));
+  const head = el("div", {}, el("span", { class: "muted" }, "C over primes up to " + (d.limit >= 1e7 ? "10 million" : "1 million") + ": "),
+                  el("span", { class: "big" }, d.C.toFixed(5)));
+  $("checkout").replaceChildren(el("div", { class: "answer" }, head, dl,
+    el("details", {}, el("summary", { class: "small" }, "The command"), el("pre", {}, d.command))));
+}
+
+// ---------- results ----------
+function bestC(r) { return r.v1 ? r.v1.C : null; }
+function drawChart(rs) {
+  const W = 1000, H = 380, L = 52, R = 14, T = 14, B = 40;
+  const ds = rs.map((r) => r.digits);
+  const xmin = 2, xmax = Math.max(150, ...ds);
+  const vals = [];
+  for (const r of rs) {
+    for (const v of [r.v1 && r.v1.C, r.v2 && r.v2.C, r.v3 && r.v3.C, r.published && r.published.C, r.model && r.model.p10, r.model && r.model.p90]) if (v) vals.push(v);
+  }
+  if (!vals.length) { $("chart").textContent = "No results to draw."; return; }
+  const ymin = Math.floor(Math.min(...vals) * 2) / 2, ymax = Math.ceil(Math.max(...vals) * 2) / 2;
+  const X = (d) => L + (d - xmin) / (xmax - xmin) * (W - L - R);
+  const Y = (c) => T + (ymax - c) / (ymax - ymin) * (H - T - B);
+  const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img",
+    "aria-label": "Best constant C against the number of digits of A" });
+  for (let c = ymin; c <= ymax + 1e-9; c += 0.5) {
+    s.append(svg("line", { x1: L, x2: W - R, y1: Y(c), y2: Y(c), stroke: "#ebe8e1" }));
+    const t = svg("text", { x: L - 6, y: Y(c) + 4, "text-anchor": "end", "font-size": 12, fill: "#59636e" }); t.textContent = c.toFixed(1); s.append(t);
+  }
+  for (let d = 10; d <= xmax; d += 10) {
+    const t = svg("text", { x: X(d), y: H - B + 16, "text-anchor": "middle", "font-size": 12, fill: "#59636e" }); t.textContent = d; s.append(t);
+    s.append(svg("line", { x1: X(d), x2: X(d), y1: H - B, y2: H - B + 4, stroke: "#8a8478" }));
+  }
+  const xl = svg("text", { x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle", "font-size": 13, fill: "#1e242b" }); xl.textContent = "digits of A"; s.append(xl);
+  const yl = svg("text", { x: 14, y: (T + H - B) / 2, "text-anchor": "middle", "font-size": 13, fill: "#1e242b", transform: `rotate(-90 14 ${(T + H - B) / 2})` }); yl.textContent = "C"; s.append(yl);
+  s.append(svg("line", { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: "#8a8478" }));
+  const m = rs.filter((r) => r.model && r.model.p10 && r.model.p90);
+  if (m.length) {
+    const top = m.map((r) => `${X(r.digits)},${Y(r.model.p90)}`), bot = m.slice().reverse().map((r) => `${X(r.digits)},${Y(r.model.p10)}`);
+    s.append(svg("polygon", { points: top.concat(bot).join(" "), fill: "#e3dfd5" }));
+    s.append(svg("polyline", { points: m.map((r) => `${X(r.digits)},${Y(r.model.median)}`).join(" "), fill: "none", stroke: "#8a8478", "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
+  }
+  const line = (get, color) => {
+    const pts = rs.filter((r) => get(r)).map((r) => `${X(r.digits)},${Y(get(r))}`);
+    if (pts.length) s.append(svg("polyline", { points: pts.join(" "), fill: "none", stroke: color, "stroke-width": 1.8 }));
+  };
+  line((r) => r.v1 && r.v1.C, "#2b5f8e");
+  line((r) => r.v2 && r.v2.C, "#b0632a");
+  line((r) => r.v3 && r.v3.C, "#6b5a8e");
+  for (const r of rs) {
+    if (r.v2 && r.v2.C) s.append(svg("circle", { cx: X(r.digits), cy: Y(r.v2.C), r: 2.5, fill: "#b0632a" }));
+    if (r.v3 && r.v3.C) s.append(svg("circle", { cx: X(r.digits), cy: Y(r.v3.C), r: 2.5, fill: "#6b5a8e" }));
+    if (r.published && r.published.C) {
+      const c = svg("rect", { x: X(r.digits) - 4, y: Y(r.published.C) - 4, width: 8, height: 8, fill: "#4f7a3a" });
+      const t = svg("title", {}); t.textContent = r.digits + " digits: published C = " + r.published.C; c.append(t); s.append(c);
+    }
+  }
+  $("chart").className = "";
+  $("chart").replaceChildren(s);
+}
+function renderTable() {
+  const only = $("onlypub").checked;
+  const show = rows.filter((r) => !only || r.published);
+  const tb = $("restable");
+  tb.replaceChildren(...show.map((r) => {
+    const pub = r.published, c1 = bestC(r);
+    let c1cell = "";
+    if (r.v1) {
+      const cls = pub && c1 > pub.C ? "above" : "";
+      c1cell = el("span", { class: cls, title: (r.v1.method || "") + (r.v1.seconds ? ", " + r.v1.seconds + " s" : "") }, f5(c1));
+    }
+    const rr = r.reruns.length ? el("span", {}, ...r.reruns.map((b) => el("div", { class: "small" }, f5(b.C) + " (" + b.tag + ")", aCell(b.A)))) : "";
+    const v2 = r.v2 ? el("span", {}, f5(r.v2.C), r.v2.A !== (r.v1 && r.v1.A) ? aCell(r.v2.A) : el("div", { class: "small muted" }, "same A")) : el("span", { class: "muted" }, "not yet");
+    const v3 = r.v3 ? el("span", {}, f5(r.v3.C), r.v3.A !== (r.v1 && r.v1.A) ? aCell(r.v3.A) : el("div", { class: "small muted" }, "same A")) : el("span", { class: "muted" }, "not yet");
+    const pcell = pub ? el("span", {}, f5(pub.C), el("div", { class: "small muted" }, pub.source), pub.A ? aCell(pub.A) : el("div", { class: "small muted" }, pub.A_note || "")) : el("span", { class: "muted" }, "none found");
+    const mcell = r.model ? [r.model.p10, r.model.median, r.model.p90].map((x) => x ? x.toFixed(2) : "?").join(" / ") : "";
+    return el("tr", {}, el("td", { class: "num" }, r.digits), el("td", { class: "num" }, c1cell), el("td", {}, r.v1 ? aCell(r.v1.A) : ""),
+      el("td", { class: "num" }, v2), el("td", { class: "num" }, v3), el("td", {}, rr), el("td", { class: "num" }, pcell), el("td", { class: "num" }, mcell));
+  }));
+  $("rescount").textContent = show.length + " sizes shown. Green: version 1 above the published value.";
+}
+async function loadResults() {
+  const d = await api("/api/results");
+  if (!d.ok) { $("chart").textContent = d.error; return; }
+  rows = d.rows;
+  drawChart(rows);
+  renderTable();
+  $("modeltext").textContent = d.model_text ? "Model: " + d.model_text + ". The band is where the highest C of all A of that size is expected to fall." : "";
+}
+
+// ---------- search ----------
+let VERS = [], planTimer = null;
+function curVersion() { return VERS.find((v) => v.id === $("sver").value); }
+function showVal(v) { return v === null || v === undefined ? "" : String(v); }
+function buildForm(fill) {
+  const v = curVersion();
+  if (!v) return;
+  $("sdesc").textContent = v.description;
+  const old = {};
+  for (const inp of $("sform").querySelectorAll("input")) old[inp.dataset.k] = inp.value;
+  $("sform").replaceChildren(...v.settings.map((k) => {
+    const s = v.spec[k];
+    const inp = el("input", { id: "set_" + k, type: "text", inputmode: s.kind === "float" ? "decimal" : "numeric", autocomplete: "off" });
+    inp.dataset.k = k;
+    inp.value = fill || !(k in old) ? showVal(v.defaults[k]) : old[k];
+    if (s.optional) inp.placeholder = "the driver's own";
+    inp.addEventListener("input", schedulePlan);
+    const range = "Allowed: " + fmt(s.min) + " to " + fmt(s.max) + (s.optional ? ", or blank" : "") + ". Default: " + (v.defaults[k] === null ? "blank (the driver's own)" : fmt(v.defaults[k])) + ".";
+    return el("div", {}, el("label", { for: "set_" + k }, s.label), el("p", {}, s.help + " " + range), inp);
+  }));
+  schedulePlan();
+}
+function settings() {
+  const o = {};
+  for (const inp of $("sform").querySelectorAll("input")) o[inp.dataset.k] = inp.value.trim();
+  return o;
+}
+function searchBody(dry) { return { version: $("sver").value, settings: settings(), dry_run: dry }; }
+async function loadVersions() {
+  const d = await api("/api/versions");
+  if (!d.ok) { $("sdesc").textContent = d.error; return; }
+  VERS = d.versions;
+  $("sver").replaceChildren(...VERS.map((v) => el("option", { value: v.id }, v.name)));
+  $("sver").value = VERS[VERS.length - 1].id;
+  $("selfbtns").replaceChildren(...VERS.map((v) => {
+    const b = el("button", { type: "button", class: "selfbtn" }, "Self-test the " + v.name + " engine");
+    b.addEventListener("click", () => selftest(v.id));
+    return b;
+  }));
+  buildForm(true);
+}
+async function loadPlan() {
+  const d = await api("/api/search", searchBody(true));
+  if (!d.ok) { $("splan").replaceChildren(el("span", { class: "poor" }, d.error)); $("splan").dataset.ok = ""; updateButtons(); return; }
+  $("splan").dataset.ok = "1";
+  $("splan").replaceChildren(el("div", {}, el("strong", {}, "What it will do: "), d.method + "."), el("div", {}, el("strong", {}, "How long: "), d.how_long),
+    el("div", {}, el("strong", {}, "Settings: "), d.differs_from_default.length ? "changed from the default: " + d.differs_from_default.join(", ") + "." : "the version's defaults."),
+    el("div", { class: "muted" }, "Command: ", el("code", {}, d.command)));
+  updateButtons();
+}
+function schedulePlan() { clearTimeout(planTimer); planTimer = setTimeout(loadPlan, 300); }
+function updateButtons() {
+  $("startbtn").disabled = busy || !$("splan").dataset.ok;
+  $("stopbtn").disabled = !busy;
+  for (const b of document.querySelectorAll(".selfbtn")) b.disabled = busy;
+}
+async function startSearch() {
+  if (!confirm("Run the search on the graphics card? It uses the card fully while it runs.")) return;
+  setMsg("startmsg", "Starting...", "");
+  const d = await api("/api/search", searchBody(false));
+  setMsg("startmsg", d.ok ? "Started: " + d.name + "." : d.error, d.ok ? "ok" : "bad");
+  poll();
+}
+async function selftest(v) {
+  setMsg("selfmsg", "Starting...", "");
+  const d = await api("/api/selftest", { version: v });
+  setMsg("selfmsg", d.ok ? "Started; see This run under Run a search." : d.error, d.ok ? "ok" : "bad");
+  poll();
+}
+async function stopRun() {
+  if (!confirm("Abort the run? Sizes already finished stay in the run's files and report; the size in progress is lost.")) return;
+  const d = await api("/api/stop", {});
+  setMsg("startmsg", d.ok ? "Aborted." : d.error, d.ok ? "ok" : "bad");
+  poll(); loadRuns();
+}
+let lastRunKey = null;
+function renderRun(j) {
+  const box = $("run");
+  const key = JSON.stringify(j);
+  if (key === lastRunKey) return;
+  lastRunKey = key;
+  if (!j) { box.replaceChildren(el("p", { class: "muted" }, "Nothing has run since the panel started.")); return; }
+  const open = {};
+  for (const d of box.querySelectorAll("details[data-k]")) open[d.dataset.k] = d.open;
+  const words = { running: "Running", finished: "Finished", stopped: "Aborted", failed: "Error" };
+  const kids = [el("div", { class: "row" }, el("strong", {}, j.title), el("span", { class: "pill " + j.status }, words[j.status] || j.status))];
+  kids.push(el("p", { style: "margin:6px 0" }, el("strong", {}, "Now: " + j.phase + ". "), j.outcome || ""));
+  if (j.method) kids.push(el("p", { class: "small", style: "margin:4px 0" }, "Plan: " + j.method + ". " + (j.how_long || "")));
+  if (j.sizes_done && j.sizes_done.length) {
+    const t = el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Digits"), el("th", {}, "Best C (primes to 10^8)"), el("th", {}, "A"))),
+      el("tbody", {}, ...j.sizes_done.map((s) => el("tr", {}, el("td", { class: "num" }, s.digits), el("td", { class: "num" }, s.C ? f5(s.C) : (s.note || "")), el("td", {}, s.A ? aCell(s.A) : "")))));
+    kids.push(el("div", { class: "tablewrap", style: "max-height:260px" }, t));
+  }
+  kids.push(el("p", { class: "small muted", style: "margin:4px 0" }, "Started " + j.started + "; " + (j.status === "running" ? "running for " : "took ") + duration(j.seconds) + "."));
+  if (j.out_name) kids.push(el("p", { class: "small muted", style: "margin:4px 0" }, "Files: " + j.out_name + " and the report " + j.out_name.replace(/\.json$/, ".txt")));
+  if (j.report) kids.push(el("details", { open: "", "data-k": "rep" }, el("summary", {}, "The report so far (with the checks)"), el("pre", { style: "max-height:420px;overflow:auto" }, j.report)));
+  kids.push(el("details", { "data-k": "cmd" }, el("summary", {}, "The command"), el("pre", {}, j.command)));
+  kids.push(el("details", { open: "", "data-k": "log" }, el("summary", {}, "The last lines of its output"), el("pre", {}, (j.log || []).slice(-25).join("\n") || "(nothing yet)")));
+  box.replaceChildren(...kids);
+  for (const d of box.querySelectorAll("details[data-k]")) if (d.dataset.k in open) d.open = open[d.dataset.k];
+}
+async function showReport(name) {
+  const d = await api("/api/report?name=" + encodeURIComponent(name));
+  $("reportbox").hidden = false;
+  $("reporttitle").textContent = "Report: " + name;
+  $("reporttext").textContent = d.ok ? d.text : d.error;
+  $("reportbox").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function renderRuns(list, folder) {
+  if (folder) $("runsdir").textContent = folder;
+  if (!list.length) { $("pruns").replaceChildren(el("p", { class: "muted" }, "None yet.")); return; }
+  const t = el("table", {}, el("thead", {}, el("tr", {}, ...["Started", "Version", "Sizes", "Best C at each size", "Report"].map((h) => el("th", {}, h)))),
+    el("tbody", {}, ...list.map((r) => {
+      const s = r.settings || {};
+      const best = r.sizes.map((x) => x.digits + ": " + (x.best ? f5(x.best.C) : "none")).join("; ");
+      const btn = r.has_report ? el("button", { class: "small", type: "button" }, "View report") : "";
+      if (btn) btn.addEventListener("click", () => showReport(r.name));
+      const span = (s.digits_from !== undefined ? s.digits_from + " to " + s.digits_to : "?") + " (" + r.sizes.length + " done" + (r.failed.length ? ", " + r.failed.length + " with an error" : "") + (r.finished ? "" : ", not finished") + ")";
+      return el("tr", {}, el("td", {}, r.started || ""), el("td", {}, (r.version_name || r.version || "?") + (r.report_only ? " (report only)" : "")),
+        el("td", {}, span), el("td", { class: "small" }, best), el("td", {}, btn));
+    })));
+  $("pruns").className = "";
+  $("pruns").replaceChildren(el("div", { class: "tablewrap", style: "max-height:320px" }, t));
+}
+async function loadRuns() {
+  const d = await api("/api/runs");
+  if (d.ok) renderRuns(d.runs, d.folder);
+}
+function renderGpu(g) {
+  if (!g || !g.found) { $("gpu").textContent = "No NVIDIA graphics card was found (nvidia-smi did not answer). Searches and self-tests need one; checking a formula does not."; return; }
+  $("gpu").textContent = "Graphics card: " + g.name + ", " + fmt(g.memory_mb) + " MB memory, " + fmt(g.used_mb) + " MB in use; " + g.load + "% busy right now.";
+}
+let pollTimer = null;
+async function poll() {
+  clearTimeout(pollTimer);
+  const d = await api("/api/state");
+  if (d.ok) {
+    renderGpu(d.gpu);
+    busy = d.busy;
+    renderRun(d.job);
+    const st = d.job ? d.job.status : null;
+    if (lastJobStatus === "running" && st !== "running") { loadResults(); loadRuns(); }
+    lastJobStatus = st;
+    updateButtons();
+  }
+  pollTimer = setTimeout(poll, busy ? 1500 : 5000);
+}
+
+$("checkbtn").addEventListener("click", check);
+$("a").addEventListener("keydown", (e) => { if (e.key === "Enter") check(); });
+for (const b of document.querySelectorAll("button.ex")) b.addEventListener("click", () => { $("a").value = b.dataset.a; check(); });
+$("refreshres").addEventListener("click", loadResults);
+$("onlypub").addEventListener("change", renderTable);
+$("sver").addEventListener("change", () => buildForm(true));
+$("defbtn").addEventListener("click", () => buildForm(true));
+$("startbtn").addEventListener("click", startSearch);
+$("stopbtn").addEventListener("click", stopRun);
+$("refreshruns").addEventListener("click", loadRuns);
+loadResults(); loadVersions(); loadRuns(); poll();
+</script>
+</body>
+</html>

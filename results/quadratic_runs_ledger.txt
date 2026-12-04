@@ -1,0 +1,13 @@
+Runs of the quadratic search (n^2 + n + A, best C at each number of digits) and their starting seeds.
+A seed fixes the starting point A0 of each progression (A = A0 + L*t); sizes of 20 digits and more use the seeds
+S, S+1, S+2, ... in turn until their time is up. 2 to 12 digits (every odd A) and 13 to 19 digits (sweeps) do not
+use seeds: they are the same every time. Earlier runs, written down from their records:
+2026-12-04 (round 58)  version 1  main run  sizes 2-150  seed 0  minutes=2
+2026-12-04 (round 59)  version 2  main run  sizes 2-33 (stopped)  seed 0  minutes=2
+2026-12-04 (round 59)  version 2  rerun target  69 digits  seed 1000  minutes=10
+2026-12-04 (round 60)  version 3  main run  sizes 2-150  seed 0  minutes=3, soft_last=4, shortlist=100000, to_1e7=2000, to_1e8=200
+From here on each run writes its own line:
+2026-12-04 (round 60)  version 3  main run  stopped at 25 digits (user's decision); can resume from 26
+2026-12-04 06:23:02  version 3  run seed152877702  sizes 20-150  seed 152877702 (sizes of 20 digits and more use seeds 152877702, 152877702+1, ... in turn)  minutes=3.0, soft_last=4, shortlist=50000, to_1e7=2000, to_1e8=200, mask_to_sweep=None, keep_top=300
+2026-12-04 06:30  run seed152877702: sizes changed to 20-75 by the user before any size finished
+2026-12-04 07:51:35  version 3  run seed152877702  sizes 20-150  seed 152877702 (sizes of 20 digits and more use seeds 152877702, 152877702+1, ... in turn)  minutes=3.0, soft_last=4, shortlist=50000, to_1e7=2000, to_1e8=200, mask_to_sweep=None, keep_top=300
