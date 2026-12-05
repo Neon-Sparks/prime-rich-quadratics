@@ -1,4 +1,5 @@
-"""Watches one version 3 or 4 run stored under runs/TAG in results/quadratic_digits_v3.json or _v4.json and prints one line per
+"""Watches one run stored under runs/TAG in any results/quadratic_digits*.json (a run may be split between versions,
+as round 63's: sweeps in version 4, the rest in version 1; its sizes are put together) and prints one line per
 batch of finished sizes, each compared with our own best at that size before this run (every version and
 run, our earlier searches; published values shown separately). Exits when sizes D1..D2 are all done.
 
@@ -61,10 +62,10 @@ K = known()
 shown = set(range(SKIP_TO + 1))
 while True:
     s = None
-    for name in ("quadratic_digits_v3.json", "quadratic_digits_v4.json"):
+    for name in ("quadratic_digits.json", "quadratic_digits_v2.json", "quadratic_digits_v3.json", "quadratic_digits_v4.json"):
         d = read(name)
         if d and TAG in d.get("runs", {}):
-            s = d["runs"][TAG]
+            s = dict(s or {}, **d["runs"][TAG])
     if s is None:
         time.sleep(5)
         continue

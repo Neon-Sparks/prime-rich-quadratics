@@ -3,9 +3,15 @@
 Which formula n² + n + A gives the most primes, for each number of digits of A?
 
 Euler's n² + n + 41 is the famous example. How rich in primes such a formula is, in the long run, is measured by
-its Hardy–Littlewood constant C: on average it gives C times as many primes as a random sequence of numbers the
-same size. Euler's 41 has C = 3.3198. This project searches, size by size, for the A with the largest C, using an
+its Hardy–Littlewood constant C: on average it gives C times as many primes as random odd numbers of the same size
+(its values are always odd). Euler's 41 has C = 3.3198. This project searches, size by size, for the A with the largest C, using an
 NVIDIA graphics card, and keeps every result with the seed that found it, so anyone can repeat it.
+
+**Status (5 December 2026): searching is finished.** The write-up is
+[`paper/Prime_rich_quadratics_paper.pdf`](paper/Prime_rich_quadratics_paper.pdf) (Word version:
+[`paper/Prime_rich_quadratics_paper.docx`](paper/Prime_rich_quadratics_paper.docx)): the methods, the checks, the
+comparison with published values and the full table. Every best value in the table below is verified (a proven
+range for C at all 152 sizes, none outside it), and from 2 to 36 digits the exact C is computed from the class number.
 
 ## Results
 
@@ -58,6 +64,8 @@ What these results are not:
 - **Not complete searches above 12 digits.** From 2 to 12 digits every odd A was tried, and the results agree with
   OEIS [A331940](https://oeis.org/A331940). Above that, each value is the best found in the time given (2 or 3
   minutes a size); a better A may exist. "Best we found", not "the best there is".
+- **Not like for like at every size.** At 29, 49, 68 and 71 digits the published values are for prime D only, a
+  restricted class.
 - **Not new mathematics.** The constant, the search ideas (making the values avoid small primes) and the
   verification methods are all from the literature. What is ours is the programs and the numbers they found.
 
@@ -82,7 +90,11 @@ All in [`software/`](software/). Each version is kept and can still be run.
 | 1 | `gpu_quadratics.py` | `quadratic_digits.py` | every odd A at 2 to 12 digits; sweeps at 13 to 19; above that, A forced to avoid every prime up to a bound, then filtered on the card |
 | 2 | `gpu_quadratics_focus.py` | `quadratic_digits_v2.py` | only the part of each progression that has the right number of digits; 1.1 to 2.9 times faster, same results |
 | 3 | `gpu_quadratics_soft.py` | `quadratic_digits_v3.py` | "soft" filters: one miss allowed among the last few filter primes, scored exactly; a fresh, recorded seed for every run |
-| 4 | `gpu_quadratics_budget.py` | `quadratic_digits_v4.py` | a penalty budget: any misses whose combined cost stays below a set share of C; at 2%, three runs from 13 to 75 digits (seeds 819237001, 779808561 and 50671445) beat our earlier best at 20, 16 and 16 of 56 sizes from 20 digits up; the third also doubled the sweeps at 13 to 19 digits (`--sweep-budget`, `--sweep-shortlist`: twice as many A through the filter), which found a better A at 17 digits |
+| 4 | `gpu_quadratics_budget.py` | `quadratic_digits_v4.py` | a penalty budget: any misses whose combined cost stays below a set share of C; at 2%, three runs from 13 to 75 digits (seeds 819237001, 779808561 and 50671445) beat our earlier best at 20, 16 and 16 of 56 sizes from 20 digits up; the third also doubled the sweeps at 13 to 19 digits (`--sweep-budget`, `--sweep-shortlist`: twice as many A through the filter), which found a better A at 17 digits; a last run widened them to four times the pool and found nothing more |
+
+The last run (seed 697398253) then used version 1 again with a new seed (`quadratic_digits.py run D1 D2 2 --seed S|new`,
+added for it), 2 minutes a size: higher than our best at 5 of the 24 sizes it reached (20, 23, 37, 38 and 43 digits)
+before searching was stopped at 43 digits.
 
 Other tools: `quadratic_record.py` (builds the record), `verify_best.py` and `bach_bound.py` (proven ranges),
 `certify.py` and `certify_best.py` (class numbers), `check_constant.py` (C of any A), `ceiling_quadratic.py` (the

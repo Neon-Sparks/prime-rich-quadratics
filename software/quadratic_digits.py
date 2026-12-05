@@ -11,6 +11,10 @@ Pass/fail marks: TESTS.md, round 58.
 
   python software/quadratic_digits.py plan                 the configuration for every size, nothing run
   python software/quadratic_digits.py run D1 D2 [MINUTES]  sizes D1..D2 (skips sizes already done); MINUTES per forced size
+  python software/quadratic_digits.py run D1 D2 [MINUTES] --seed S|new
+        added in round 63: the same search, but the forced sizes use seeds S, S+1, ... (instead of 0, 1, ...),
+        the results go to "runs"/seedS and the run gets a line in results/quadratic_runs_ledger.txt.
+        Without --seed nothing changes.
   python software/quadratic_digits.py sweep-check          sweeps at 10, 11 and 12 digits as well (test 68A, ii)
   python software/quadratic_digits.py count                direct count of primes for every winner (test 68C)
 Results: results/quadratic_digits.json
@@ -249,7 +253,7 @@ def digits_filter(s, kept, D, limit=20000):
     return out
 
 
-def run_size(D, minutes, d):
+def run_size(D, minutes, d, store=None, seed0=0):
     t0 = time.perf_counter()
     if D <= 12:
         cands, secs, total = brute_size(D)
@@ -274,11 +278,11 @@ def run_size(D, minutes, d):
             left = (end - time.perf_counter()) / 60
             if seeds and left <= 0.05:
                 break
-            s = build_forced(D, max(left, 0.05), seed=seeds)
+            s = build_forced(D, max(left, 0.05), seed=seed0 + seeds)
             kept = s.run(keep_top=300, progress=False, cap=1 << 25, minutes=max(left, 0.05))
             cands = digits_filter(s, kept, D)
             for b in (refine(s, cands) if cands else []):
-                b["seed"] = seeds
+                b["seed"] = seed0 + seeds
                 best.append(b)
             seeds += 1
             pdone, surv, card = pdone + s.done_pairs, surv + s.survivors, card + s.sieve_s
@@ -290,7 +294,7 @@ def run_size(D, minutes, d):
                "seeds": seeds, "pairings_per_seed": s.pairings, "pairings_done": pdone,
                "last_seed_complete": s.complete, "survivors": surv, "card_seconds": round(card, 1)}
     rec.update(best=best, total_seconds=round(time.perf_counter() - t0, 1))
-    d["sizes"][str(D)] = rec
+    (d["sizes"] if store is None else store)[str(D)] = rec
     save(d)
     b = best[0] if best else None
     print(f"{D:>3} digits: " + (f"C = {b['C_1e8']:.5f}  (1e6 {b['C_1e6']:.5f}, 1e7 {b['C_1e7']:.5f})  A = {b['A']}"
@@ -298,13 +302,26 @@ def run_size(D, minutes, d):
     return rec
 
 
-def run(D1, D2, minutes):
+def run(D1, D2, minutes, seed=None):
     d = load()
-    d.setdefault("minutes_per_forced_size", minutes)
+    if seed is None:
+        d.setdefault("minutes_per_forced_size", minutes)
+        for D in range(D1, D2 + 1):
+            if str(D) in d["sizes"]:
+                continue
+            run_size(D, minutes, d)
+        return
+    import quadratic_digits_v3 as v3                   # round 63: a run with its own seed, kept apart
+    tag = f"seed{seed}"
+    store = d.setdefault("runs", {}).setdefault(tag, {})
+    d.setdefault("run_settings", {})[tag] = dict(minutes=minutes, seed=seed, sizes=[D1, D2])
+    save(d)
+    v3.ledger(f"version 1  run {tag}  sizes {D1}-{D2}  seed {seed} (sizes of 20 digits and more use seeds "
+              f"{seed}, {seed}+1, ... in turn)  minutes={minutes}")
+    print(f"version 1, run {tag}: starting seed {seed}", flush=True)
     for D in range(D1, D2 + 1):
-        if str(D) in d["sizes"]:
-            continue
-        run_size(D, minutes, d)
+        if str(D) not in store:
+            run_size(D, minutes, d, store=store, seed0=seed)
 
 
 def sweep_check():
@@ -370,7 +387,16 @@ if __name__ == "__main__":
     if a[:1] == ["plan"]:
         plan()
     elif a[:1] == ["run"]:
-        run(int(a[1]), int(a[2]), float(a[3]) if len(a) > 3 else 2.0)
+        sd = None
+        if "--seed" in a:
+            i = a.index("--seed")
+            sd = a[i + 1]
+            del a[i:i + 2]
+            if sd == "new":
+                import quadratic_digits_v3 as v3
+                sd = v3.new_seed()
+            sd = int(sd)
+        run(int(a[1]), int(a[2]), float(a[3]) if len(a) > 3 else 2.0, seed=sd)
     elif a[:1] == ["sweep-check"]:
         sweep_check()
     elif a[:1] == ["count"]:

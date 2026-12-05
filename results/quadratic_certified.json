@@ -792,5 +792,39 @@
   "mismatch": false,
   "seconds": 76.4,
   "date": "2026-12-04"
+ },
+ "95501280802964330207": {
+  "digits": 20,
+  "h": 952281840,
+  "class_group": [
+   476140920,
+   2
+  ],
+  "h_shanks": 952281840,
+  "L1": 0.15306672190482506,
+  "C_exact": 5.370537,
+  "C_product_1e7": 5.370724671802328,
+  "method": "class number by PARI quadclassunit, checked by qfbclassno (Shanks)",
+  "assumption": "GRH (PARI's quadclassunit)",
+  "mismatch": false,
+  "seconds": 0.3,
+  "date": "2026-12-05"
+ },
+ "77235667981610202521057": {
+  "digits": 23,
+  "h": 26972277444,
+  "class_group": [
+   13486138722,
+   2
+  ],
+  "h_shanks": null,
+  "L1": 0.15245039074922542,
+  "C_exact": 5.3924291,
+  "C_product_1e7": 5.3923776277602915,
+  "method": "class number by PARI quadclassunit",
+  "assumption": "GRH (PARI's quadclassunit)",
+  "mismatch": false,
+  "seconds": 1.2,
+  "date": "2026-12-05"
  }
 }

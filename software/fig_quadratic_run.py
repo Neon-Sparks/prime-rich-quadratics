@@ -58,7 +58,8 @@ bx.axhline(0, color=MUTED, lw=0.8)
 bx.set_ylabel("this run − best other", color=INK, fontsize=9)
 up, down = sum(d > 1e-9 for d in diff), sum(d < -1e-9 for d in diff)
 bx.text(0.01, 0.95, f"higher at {up} sizes, lower at {down}, equal at {len(diff) - up - down}", transform=bx.transAxes,
-        fontsize=8.5, color=MUTED, va="top")
+        fontsize=8.5, color=MUTED, va="top", zorder=5,
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.9, pad=1.5))
 for a in (ax, bx):
     a.grid(True, color=GRID, lw=0.7)
     a.set_axisbelow(True)
